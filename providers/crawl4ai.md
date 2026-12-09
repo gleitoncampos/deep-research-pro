@@ -1,0 +1,2 @@
+# Crawl4AI — optional retrieval backend
+Use only if actually available and authorized; inspect installed interface and terms, do not run installers or external scripts by default. A crawler may retrieve/extract but not discover URLs; pair with approved search. Restrict crawl to necessary URLs and pages, preserve origin and metadata, respect robots/terms and access boundaries. No bypassing authentication or paywalls. Cost includes compute/time even without per-call API credits. Log actual or unknown usage. Fall back to native retrieval if suitable.

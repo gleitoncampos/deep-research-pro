@@ -1,0 +1,13 @@
+# Research plan
+- Run ID / previous run ID:
+- Question / audience / intended decision:
+- Profile / investigation type / approval policy / runtime:
+- Scope and required sections (IDs):
+- Inclusion / exclusion / period / event date vs publication date:
+- Competing hypotheses and falsifiers (if appropriate):
+- Success criteria / evidence standard / stop criteria:
+- Confirmed capabilities, restrictions and approved tool mapping:
+- Budgets by provider/unit and authorization (unknown if unavailable):
+- Thread ownership and note paths / coverage map:
+- Output destination / retention authorization:
+- Approval status and explicit assumptions:

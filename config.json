@@ -1,0 +1,14 @@
+{
+  "version": "4.0.0",
+  "defaults": {"profile": "standard", "approval": "adaptive", "runtime": "auto", "type": "auto"},
+  "profiles": {
+    "light": {"researchers_min": 1, "researchers_max": 1, "sources_min": 5, "sources_max": 8, "correction_rounds": 1},
+    "standard": {"researchers_min": 2, "researchers_max": 3, "sources_min": 10, "sources_max": 20, "correction_rounds": 2},
+    "deep": {"researchers_min": 4, "researchers_max": 8, "sources_min": 20, "sources_max": null, "correction_rounds": 3}
+  },
+  "types": ["auto", "general", "comparative", "scientific", "systematic-review", "fact-check", "audit", "update"],
+  "approval_policies": ["interactive", "adaptive", "autonomous"],
+  "runtimes": ["auto", "native", "multiagent"],
+  "providers": {"firecrawl": {"required": false, "profile_limits": {"light": 20, "standard": 50, "deep": 100}}},
+  "phase_weights": {"reconnaissance": 15, "collection": 50, "counterevidence": 20, "reserve": 15}
+}

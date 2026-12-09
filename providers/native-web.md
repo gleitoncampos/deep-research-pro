@@ -1,0 +1,2 @@
+# Native web (optional backend)
+Use host search/fetch/PDF tools when exposed. Search with scoped neutral and contrary queries and source constraints; open primary documents; inspect relevant page/section. Preserve returned URLs and citation identifiers, dates and locators. If only snippet is available, mark unverified. Do not assume native requests have zero cost; record actual usage if exposed, otherwise unknown. Can compose with other authorized fetchers. No native search? Consider supplied documents or another authorized backend; report scope gaps.

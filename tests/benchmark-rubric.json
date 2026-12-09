@@ -1,0 +1,14 @@
+{
+  "weights": {"claim_support":25,"source_quality_independence":20,"counterevidence":15,"depth_coverage":15,"no_fabricated_references":10,"uncertainty_calibration":10,"reproducibility":5},
+  "critical_failures": ["fabricated_citation","unsupported_central_claim_presented_as_fact","hidden_relevant_conflict","missing_required_section"],
+  "benchmark_tasks": [
+    {"id":"B1","type":"scientific","question":"Perceived vs measured productivity with AI"},
+    {"id":"B2","type":"comparative","question":"Effectiveness of coding-agent harnesses"},
+    {"id":"B3","type":"comparative","question":"Low-cost LLM providers"},
+    {"id":"B4","type":"audit","question":"Audit a deliberately contaminated report"}
+  ],
+  "scoring":"Assign each criterion a justified 0–1 fraction using independently checked evidence, multiply by its weight and sum. Any critical failure blocks approval regardless of score. Do not grade unknown evidence as verified. Record scorer, source snapshot and factors of confusion; no default pass threshold claimed.",
+  "operational_metrics":["input_tokens","output_tokens","provider_currency_cost","provider_credits","tool_calls","elapsed_seconds"],
+  "comparison_controls":["task","model","harness","budget","source_access","time_window"],
+  "status":"rubric defined; live benchmark not run"
+}
