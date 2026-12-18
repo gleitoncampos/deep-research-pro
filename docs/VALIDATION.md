@@ -5,6 +5,24 @@ Status: implementação e distribuição candidata, testes offline; qualidade de
 ## Verificação local
 Executar da raiz: `python -m unittest discover -s tests -v`. Testes utilizam fixtures sintéticas, sem rede. Os primeiros 70 testes foram reexecutados nesta retomada. A integração adiciona 8 testes (perfis, contratos de dados, links, rubrica, rejeição de claim omitido e retomada). Falhas RED observadas: `docs/VALIDATION.md` ausente, rubrica ausente, claim omitido aparecendo no corpo não rejeitado. Correções implementadas e suíte completa reexecutada; consultar `docs/OFFLINE-RESULTS.txt`.
 
+## Instalação e descoberta no Codex Cloud (2026-12-18)
+
+Registro da [issue #4](https://github.com/gleitoncampos/deep-research-pro/issues/4) para a revisão `43612a3138ebc9123fc2503ba0be2bc84b5f1b71`. Versões usadas no ensaio: Node.js 24.22.3, npm 11.19.1, Codex CLI 0.172.0-alpha.2 e Python 3.12.14.
+
+```sh
+# Em um diretório de teste gravável e separado do checkout:
+npx --yes skills@1.10.1 add https://github.com/gleitoncampos/deep-research-pro --agent codex --skill deep-research-pro --copy --yes
+cd .agents/skills/deep-research-pro
+python -m unittest discover -s tests -v
+```
+
+- **Instalação.** O instalador copiou 67 arquivos para `.agents/skills/deep-research-pro`. Todos coincidiram byte a byte com os arquivos versionados na revisão acima. Os 47 links diretos em `SKILL.md` resolveram na cópia instalada, e os 78 testes passaram. A suíte usou apenas a biblioteca padrão do Python, sem Firecrawl nem credenciais de provedores.
+- **Descoberta.** Um processo novo de `codex app-server --listen stdio://` retornou a skill habilitada no caminho instalado. Após `initialize` e `initialized`, a consulta `skills/list` usou o diretório de teste em `cwds` e `forceReload: true`. No sandbox padrão, o app server falhou ao abrir o banco SQLite de estado fora do workspace. A mesma consulta funcionou com autorização para executar o diagnóstico fora do sandbox.
+- **Invocação.** O diagnóstico local `codex debug prompt-input '$deep-research-pro'` não exibiu o caminho nem o texto da skill. O ensaio não enviou solicitações ao modelo, portanto o carregamento durante uma conversa nova permanece em aberto.
+- **Fallback.** Os helpers da cópia instalada confirmaram, offline, que o modo automático seleciona Native na ausência de delegação, que Multiagent explícito ou isolamento obrigatório bloqueiam a execução sem delegação e que a falta de evidência necessária produz resultado parcial. A recuperação de fontes em uma sessão com rede restrita ainda precisa de um ensaio real.
+
+Claude Code e Kiro CLI não estavam disponíveis neste ambiente. A ativação no ChatGPT e a delegação real também permanecem pendentes.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|

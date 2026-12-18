@@ -1,21 +1,21 @@
 # Deep Research Pro 4.0.0
-A portable Markdown research skill with optional deterministic Python helpers (3.11+, stdlib). No required external provider. Install by placing the directory in a supported skills path or loading `SKILL.md` and referenced files from a trusted library. The host must actually expose search/retrieval and delegation capabilities; this package does not implement APIs or agents. Firecrawl is an optional enhancement, not a prerequisite. No auto-install or automatic paid operations.
+A portable Markdown research skill with optional Python helpers (3.11+, standard library). It uses the host's authorized retrieval tools or supplied sources. Delegation is available when the host can launch separate agent contexts.
 
-Examples for a host with a compatible skill loader:
-- `skill deep-research-pro` (standard, adaptive, auto type/runtime)
-- `skill deep-research-pro deep scientific autonomous`
-- `skill deep-research-pro light fact-check`
-- `skill deep-research-pro standard update`
-- `skill deep-research-pro + caveman`
+Use your host's skill syntax or ask in natural language. For example, “Use Deep Research Pro with the Light profile and fact-check this claim in Native mode.”
 
-Options are described in [SKILL.md](SKILL.md) and [config.json](config.json). Explicit `native` or `multiagent` selects the runtime; omit auto. A request requiring isolation cannot silently fall back. Reports and evidence should be saved only to authorized storage. Separate profile from type and budget. See [attribution](ATTRIBUTION.md) and [validation](docs/VALIDATION.md) for provenance and release status.
-
-Run offline tests from the directory: `python -m unittest discover -s tests -v`. These tests check code and contracts, not factual research quality or live orchestration.
+| Option | Values |
+| --- | --- |
+| Profile | `light` for narrow questions, `standard` (default) for broader coverage, `deep` for complex investigations |
+| Research type | Automatic by default. Choose `general`, `comparative`, `scientific`, `systematic-review`, `fact-check`, `audit` or `update`. |
+| Approval | `adaptive` (default), `interactive` or `autonomous`. Adaptive asks for approval for Deep or material ambiguity. |
+| Runtime | Omit for automatic selection. Use `native` for sequential phases or `multiagent` for real delegation. |
 
 ## Installation
 
-Clone this repository into your harness’s supported skills directory, or load `SKILL.md` and its references. For compatible skills CLI installations, try `npx skills add https://github.com/gleitoncampos/deep-research-pro` after publication. CLI discovery and live multiagent execution have not been verified.
+Follow the [installation guide](docs/INSTALLATION.md) for CLI installation, manual loading and restricted-network fallback. See [SKILL.md](SKILL.md) and [config.json](config.json) for the workflow and defaults.
+
+Run the offline suite from the repository root with `python -m unittest discover -s tests -v`. The suite checks helpers and workflow contracts. See [contributing](CONTRIBUTING.md) for development guidance and [security](SECURITY.md) for vulnerability reporting.
 
 ## Release status
 
-Offline-tested candidate. Live research benchmarks and independent multiagent validation remain pending. A distribution license has not yet been selected.
+Offline-tested candidate. Live research benchmarks and independent multiagent validation remain pending. A distribution license has yet to be selected. See [attribution](ATTRIBUTION.md) and the [validation record](docs/VALIDATION.md).
