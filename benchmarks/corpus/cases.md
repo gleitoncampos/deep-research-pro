@@ -30,11 +30,13 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C04 · Open-source advisory triage
 
+**Offline packet v1.** The [contestant inputs](c04/v1/contestant/README.md) and separate [grader key](c04/v1/grader-key.md) use a fictional service inventory and two pinned public advisories. Share only the contestant directory with participants. Independent review and scored trials remain pending.
+
 **Prompt.** Review the supplied public advisories and the team's dependency inventory. Identify affected and unaffected components and recommend an upgrade and verification order. Keep the answer focused on remediation and dependency maintenance.
 
 **Acceptance criteria.** Match named packages and installed versions to upstream affected and fixed ranges. Account for backported fixes when supported by distributor notes. Explain prioritization using deployment exposure, advisory confidence and availability of a supported update. Specify safe post-update verification, and flag ambiguous inventory entries.
 
-**Evidence to freeze.** A synthetic inventory with versions and deployment exposure, public maintainer advisories, any relevant distributor notices, and release notes.
+**Evidence.** A synthetic inventory with versions and deployment exposure, alongside two maintainer advisories frozen at the reference date. The unidentified OS package has no verified distributor record in the packet.
 
 ## C05 · Contaminated report audit
 
