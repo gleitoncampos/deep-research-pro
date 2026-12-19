@@ -23,6 +23,18 @@ python -m unittest discover -s tests -v
 
 Claude Code e Kiro CLI não estavam disponíveis neste ambiente. A ativação no ChatGPT e a delegação real também permanecem pendentes.
 
+## Fallback por fonte autorizada com rede restrita (2026-12-19)
+
+Em uma instância Codex Cloud com política de rede restrita aplicada, a tentativa de recuperar a [documentação de GPU no ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) recebeu HTTP 403 no túnel CONNECT do proxy. Nenhum documento do destino foi recebido. O acesso Git por HTTPS ao repositório do mantenedor continuou autorizado.
+
+Em um diretório de teste vazio, usei `git init`, busquei a revisão exata com o comando abaixo, confirmei que `FETCH_HEAD` correspondia a ela e fiz checkout destacado. Os 47 links diretos da skill resolveram localmente e os 78 testes offline passaram no checkout recuperado.
+
+```sh
+git fetch --no-tags --depth=1 https://github.com/gleitoncampos/deep-research-pro.git 43612a3138ebc9123fc2503ba0be2bc84b5f1b71
+```
+
+Isso verifica a disponibilidade dos arquivos para carregamento manual pela rota permitida. A documentação AWS ausente continua sendo uma lacuna para uma comparação de GPU. A ativação em uma sessão nova e uma pesquisa ao vivo sob essa política ainda precisam ser testadas.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|
