@@ -21,7 +21,7 @@ python -m unittest discover -s tests -v
 - **Invocação.** O diagnóstico local `codex debug prompt-input '$deep-research-pro'` não exibiu o caminho nem o texto da skill. O ensaio não enviou solicitações ao modelo, portanto o carregamento durante uma conversa nova permanece em aberto.
 - **Fallback.** Os helpers da cópia instalada confirmaram, offline, que o modo automático seleciona Native na ausência de delegação, que Multiagent explícito ou isolamento obrigatório bloqueiam a execução sem delegação e que a falta de evidência necessária produz resultado parcial. A recuperação de fontes em uma sessão com rede restrita ainda precisa de um ensaio real.
 
-Claude Code e Kiro CLI não estavam disponíveis neste ambiente. A ativação no ChatGPT e a delegação real também permanecem pendentes.
+Claude Code e Kiro CLI não estavam disponíveis nesse ensaio de instalação. A ativação no ChatGPT permanece pendente. O ensaio de delegação do Codex Cloud está registrado abaixo.
 
 ## Ensaio de delegação no Codex Cloud (2026-12-19)
 
@@ -30,7 +30,7 @@ Registro parcial da [issue #9](https://github.com/gleitoncampos/deep-research-pr
 | Papel | Execução observada |
 | --- | --- |
 | Pesquisador | Um agente em contexto novo recebeu o pacote do participante. Entregou três disposições da tabela, a análise da cobertura downstream, localizadores e limites. |
-| Verificador | Outro agente em contexto novo recebeu as alegações do pesquisador. Conferiu o apoio semântico nas fontes fornecidas e distinguiu as datas do último patch e do fim de suporte, além de qualificar a situação downstream. |
+| Verificador | Outro agente em contexto novo recebeu as alegações do pesquisador. Conferiu o apoio semântico nas fontes fornecidas e distinguiu as datas da última versão de segurança e do fim de suporte, além de qualificar a situação downstream. |
 
 Os dois despachos retornaram resultados. Os agentes relataram que usaram somente os arquivos locais autorizados para a tarefa. A verificação confirmou o fim do suporte upstream de Python 3.8 e 3.9 na data de referência, a permanência de 3.10 na fase de atualizações de segurança e a ausência de evidência sobre a cobertura downstream do pacote não identificado. O ambiente compartilha armazenamento entre agentes. As instruções de escopo não impuseram isolamento do sistema de arquivos.
 
