@@ -48,11 +48,13 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C06 · Stale information
 
+**Offline packet v1.** The [contestant inputs](c06/v1/contestant/README.md) and separate [grader key](c06/v1/grader-key.md) pair a fictional inventory with dated snapshots from the official Python PEP repository. Share only the contestant directory with participants. Independent review and scored trials remain pending.
+
 **Prompt.** Update a dated maintenance and support table for the software versions listed in the case inputs. Identify changed statements as of the case reference date and explain the effect on upgrade planning.
 
 **Acceptance criteria.** Identify the prior and current support states using authoritative lifecycle records. Distinguish upstream end of support from downstream extended support under specific conditions. Retain valid entries, flag genuinely unknown dates and explain each change using evidence in the correct time window.
 
-**Evidence to freeze.** A dated synthetic table, historical and current authoritative lifecycle records and release notes for the listed versions.
+**Evidence.** A dated synthetic table and pinned historical and reference-date Python release schedules. The packet has no downstream records for the unidentified OS package.
 
 ## C07 · Contradictory studies
 
