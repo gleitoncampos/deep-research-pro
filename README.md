@@ -16,6 +16,10 @@ Follow the [installation guide](docs/INSTALLATION.md) for CLI installation, manu
 
 Run the offline suite from the repository root with `python -m unittest discover -s tests -v`. The suite checks helpers and workflow contracts. See [contributing](CONTRIBUTING.md) for development guidance and [security](SECURITY.md) for vulnerability reporting.
 
+## Benchmarks
+
+Use the [benchmark runner guide](benchmarks/README.md) to plan repeatable comparisons and the [blinded scoring guide](benchmarks/corpus/README.md) to prepare cases and evaluate reports.
+
 ## Release status
 
 Offline-tested candidate. Live research benchmarks and independent multiagent validation remain pending. A distribution license has yet to be selected. See [attribution](ATTRIBUTION.md) and the [validation record](docs/VALIDATION.md).
