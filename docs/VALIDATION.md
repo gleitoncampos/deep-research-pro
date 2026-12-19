@@ -23,6 +23,19 @@ python -m unittest discover -s tests -v
 
 Claude Code e Kiro CLI não estavam disponíveis neste ambiente. A ativação no ChatGPT e a delegação real também permanecem pendentes.
 
+## Ensaio de delegação no Codex Cloud (2026-12-19)
+
+Registro parcial da [issue #9](https://github.com/gleitoncampos/deep-research-pro/issues/9). O coordenador carregou as instruções da skill pela fonte local e usou o perfil Light com delegação real. A tarefa foi auditar o [caso offline C06 v1](../benchmarks/corpus/c06/v1/contestant/README.md), com data de referência de 30 de junho de 2026. O limite operacional foi de dois despachos e zero chamadas externas pelos agentes. Firecrawl não foi usado.
+
+| Papel | Execução observada |
+| --- | --- |
+| Pesquisador | Um agente em contexto novo recebeu o pacote do participante. Entregou três disposições da tabela, a análise da cobertura downstream, localizadores e limites. |
+| Verificador | Outro agente em contexto novo recebeu as alegações do pesquisador. Conferiu o apoio semântico nas fontes fornecidas e distinguiu as datas do último patch e do fim de suporte, além de qualificar a situação downstream. |
+
+Os dois despachos retornaram resultados. Os agentes relataram que usaram somente os arquivos locais autorizados para a tarefa. A verificação confirmou o fim do suporte upstream de Python 3.8 e 3.9 na data de referência, a permanência de 3.10 na fase de atualizações de segurança e a ausência de evidência sobre a cobertura downstream do pacote não identificado. O ambiente compartilha armazenamento entre agentes. As instruções de escopo não impuseram isolamento do sistema de arquivos.
+
+Tokens e custo do host ficaram desconhecidos. O verificador recebeu as alegações, portanto a checagem não constitui avaliação cega. O ensaio verificou despacho e separação de pesquisador e verificador em um host. A ativação da skill instalada, a recuperação de falhas, o fallback Native em execução real e os outros hosts continuam em aberto.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|
