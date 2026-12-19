@@ -46,3 +46,15 @@ A completed result records the planned metadata, status, adapter exit code and m
 Supply a measured count as `{"value": 0}` when the observed count is zero. For missing telemetry, omit the field or use an explicit null and reason such as `{"value": null, "reason": "host_unavailable"}`. Give estimates `"status": "estimated"`. Cost requires a currency such as USD. Quality uses a 0–100 score and requires `basis` to distinguish blinded, unblinded and self-assessment scores. HTTP, source and dispatch counts describe different operations and cannot estimate host tokens or monetary cost.
 
 The included fixture is synthetic and is used only to exercise schema behavior. It contains no output from a paid or live benchmark.
+
+## Import an existing Codex CLI capture
+
+Convert a local `codex exec --json` capture from a single fresh, completed turn. The importer targets the [Codex CLI 0.172.0-alpha.2 event format](https://github.com/openai/codex/blob/3abf31016e5dce07567454292571151829135df0/codex-rs/exec/src/exec_events.rs). This command reads a file and makes no model calls:
+
+```sh
+python -m benchmarks.codex_events /path/to/private-capture.jsonl > codex-telemetry.json
+```
+
+Review the output before sharing it. Use the exported object as input to the runner's telemetry schema for that real run. Keep the raw capture out of benchmark results and version control. The importer discards prompt and report text, commands, tool data, and thread and worker identifiers.
+
+The output uses the `codex_thread_*` proxies for this event stream's reported input/output tokens, distinct command/MCP/collaboration/search items, spawn attempts and workers confirmed by completed spawn items. Repeated lifecycle events for one item count once. The counters cover the observed thread and may miss child work or tool activity the CLI does not emit. Campaign-wide usage, cost, runtime and activation remain unavailable from this importer. Paired zero token totals can be the CLI's default for missing telemetry and are exported as unknown. Failed, truncated and multi-turn captures are rejected.

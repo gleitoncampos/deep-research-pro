@@ -26,6 +26,11 @@ PROXIES = (
     "capability_probes",
     "dispatches",
     "ledger_incidents",
+    "codex_thread_input_tokens",
+    "codex_thread_output_tokens",
+    "codex_thread_tool_items",
+    "codex_thread_spawn_attempts",
+    "codex_thread_confirmed_workers",
 )
 UNKNOWN_REASONS = (
     "not_reported", "host_unavailable", "not_collected", "not_applicable",
