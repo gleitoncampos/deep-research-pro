@@ -70,8 +70,10 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C08 · Technical comparison
 
+**Offline packet v1.** The [contestant inputs](c08/v1/contestant/README.md) and [separate grader key](c08/v1/grader-key.md) cover three fictional workloads with evidence pinned to the official SQLite and DuckDB repositories. Share only the contestant directory with participants. Independent review and scored trials remain pending.
+
 **Prompt.** On a single workstation, when should a small team choose SQLite or DuckDB for a report that joins local tabular datasets and serves results to analysts? Compare ingestion, read and write behavior, query and concurrency needs, and operational constraints.
 
 **Acceptance criteria.** Separate transactional updates from analytical scans, document concurrency and file-format constraints for the pinned versions, and describe how the recommendation changes with concurrent writers, refresh frequency or datasets larger than memory. Distinguish documented behavior from performance measured under specific conditions.
 
-**Evidence to freeze.** Versioned project documentation and a public reproducible benchmark or documented constraints that illustrate the workload differences. Record hardware, dataset shape and settings for any performance numbers.
+**Evidence.** The packet contains documented constraints for SQLite 3.53.1 and DuckDB 2.0.1. No matched performance measurements are available.
