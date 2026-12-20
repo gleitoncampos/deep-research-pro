@@ -15,6 +15,32 @@ Use the same case version, prompt and source-access policy for baseline, Berkope
 
 The coordinator assigns each output an opaque ID and randomizes presentation order. Retain the order, seed if used, and ID-to-run mapping separately. Give graders the opaque ID, exact prompt, shared inputs, anonymized report and citations, permitted sanitized research artifacts, frozen reference evidence and scoring form. Remove direct labels for variant, skill, runtime, model and provider, along with operational telemetry and filenames that disclose them. Preserve claims, caveats, citations and locators. Apply consistent redactions across outputs and log them separately. Record suspected clues when an output's structure or wording reveals its configuration. Preserve original artifacts so adjudicators can verify that redaction did not change meaning.
 
+### Prepare report files
+
+Manually review and redact copies of the Markdown reports before packaging. Prepare a local manifest with the public case identifiers and a private entry for each run:
+
+```json
+{
+  "case_id": "C06",
+  "case_version": "v1",
+  "evidence_snapshot_id": "python-support-2026-06-30",
+  "reports": [
+    {"run_id": "r001-baseline", "path": "reviewed/report-a.md"},
+    {"run_id": "r001-standard", "path": "reviewed/report-b.md"}
+  ]
+}
+```
+
+Use the full set of reports for the case when preparing a comparison. Relative report paths resolve against the manifest directory. From the repository root, run:
+
+```sh
+python -m benchmarks.blinding /path/to/private-manifest.json /path/to/new-packet-directory
+```
+
+Share only the `graders/` directory after reviewing its contents. Add the shared prompt, inputs, evidence and scoring form through the same delivery channel. The grader index contains case identifiers and opaque report filenames in the assigned order. Keep the manifest and `coordinator.json` private until unblinding. The coordinator file contains the seed and the correspondence between output IDs and run IDs. For a new comparison, let the command choose a fresh seed for the grading order and record it privately. Supply `--seed` to reproduce a grading order with the same run IDs and Python version.
+
+The command copies report contents byte for byte. It removes identifying filenames from the grader packet. Check text, front matter, links and any attached artifacts for visible or embedded configuration labels before sharing.
+
 ## Score and check critical failures
 
 For each criterion assign 0, 0.25, 0.5, 0.75 or 1. Use 0.25 and 0.75 when evidence falls between adjacent anchors. Multiply each fraction by its weight and sum for a score out of 100. Keep operational metrics outside the quality score. Missing work that the report was required to supply can score zero. If a source needed to verify a central claim cannot be accessed and no adequate snapshot is available, flag the score as unresolved and explain the impact. Preserve the uncertainty in aggregate results.
