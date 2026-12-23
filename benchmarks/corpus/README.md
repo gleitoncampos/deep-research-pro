@@ -1,6 +1,6 @@
 # Benchmark corpus and blinded scoring
 
-The [case catalog](cases.md) defines candidate prompts and acceptance criteria. Freeze each case's evidence before its first scored run. The [existing rubric](../../tests/benchmark-rubric.json) defines the weights and critical failures. This guide standardizes how graders apply those criteria.
+The [case catalog](cases.md) defines candidate prompts and acceptance criteria. Freeze each case's evidence before its first scored run. The [machine-readable rubric](rubric.json) defines the weights and critical failures. This guide standardizes how graders apply those criteria.
 
 ## Freeze the case
 
@@ -14,6 +14,32 @@ The [case catalog](cases.md) defines candidate prompts and acceptance criteria. 
 Use the same case version, prompt and source-access policy for baseline, Berkopec, Light, Standard and Deep. Use user-facing prompts without profile identifiers and select configurations in the harness. The reference evidence and claim checklist stay with the graders. For tasks that require prepared inputs, supply the same files across configurations.
 
 The coordinator assigns each output an opaque ID and randomizes presentation order. Retain the order, seed if used, and ID-to-run mapping separately. Give graders the opaque ID, exact prompt, shared inputs, anonymized report and citations, permitted sanitized research artifacts, frozen reference evidence and scoring form. Remove direct labels for variant, skill, runtime, model and provider, along with operational telemetry and filenames that disclose them. Preserve claims, caveats, citations and locators. Apply consistent redactions across outputs and log them separately. Record suspected clues when an output's structure or wording reveals its configuration. Preserve original artifacts so adjudicators can verify that redaction did not change meaning.
+
+### Prepare report files
+
+Manually review and redact copies of the Markdown reports before packaging. Prepare a local manifest with the public case identifiers and a private entry for each run:
+
+```json
+{
+  "case_id": "C06",
+  "case_version": "v1",
+  "evidence_snapshot_id": "python-support-2026-06-30",
+  "reports": [
+    {"run_id": "r001-baseline", "path": "reviewed/report-a.md"},
+    {"run_id": "r001-standard", "path": "reviewed/report-b.md"}
+  ]
+}
+```
+
+Use the full set of reports for the case when preparing a comparison. Relative report paths resolve against the manifest directory. From the repository root, run:
+
+```sh
+python -m benchmarks.blinding /path/to/private-manifest.json /path/to/new-packet-directory
+```
+
+Share only the `graders/` directory after reviewing its contents. Add the shared prompt, inputs, evidence and scoring form through the same delivery channel. The grader index contains case identifiers and opaque report filenames in the assigned order. Keep the manifest and `coordinator.json` private until unblinding. The coordinator file contains the seed and the correspondence between output IDs and run IDs. For a new comparison, let the command choose a fresh seed for the grading order and record it privately. Supply `--seed` to reproduce a grading order with the same run IDs and Python version.
+
+The command copies report contents byte for byte. It removes identifying filenames from the grader packet. Check text, front matter, links and any attached artifacts for visible or embedded configuration labels before sharing.
 
 ## Score and check critical failures
 
@@ -55,3 +81,13 @@ Use this structure for each scoring record. Keep run configuration and operation
 | Criterion | ID from the existing rubric, fraction, weight, rationale and supporting claim IDs |
 | Gate | ID from the existing rubric, pass/fail/unresolved, claim ID or section, locator and rationale |
 | Outcome | Weighted score or unresolved status with reason, gate decision, disagreements and adjudication record if applicable |
+
+### Summarize blinded numeric reviews
+
+Copy `packet_id`, `case_id`, `case_version` and `evidence_snapshot_id` from the grader index into a review JSON object. Add a `reviews` array. Each entry has the opaque `output_id`, a pseudonymous `grader_id`, a `scores` object keyed by all seven criterion IDs, and a `gates` object keyed by all four critical failure IDs. Use the [rubric](rubric.json) for the IDs. Use JSON null for an unresolved score and `pass`, `fail` or `unresolved` for gate verdicts. Retain rationales and claim checks in the separate review records.
+
+```sh
+python -m benchmarks.scoring /path/to/packet/graders/index.json /path/to/reviews.json
+```
+
+The summary keeps the individual reviews and reports each output's range when at least two weighted scores are available. It flags disagreements of at least 0.5 on a criterion, differences in gate verdicts, independently unresolved gates and failures on which the submitted reviewers agree. The `numeric_review_complete` field means two or more complete numeric submissions with no flagged criterion or gate disagreement and no unresolved gate. An agreed critical failure still blocks approval. Check claim-level disagreements and grader independence separately, and send disputed items for blinded adjudication. Each packet has a new ID so reviews from different assignments cannot be combined by accident.
