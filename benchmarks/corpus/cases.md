@@ -16,7 +16,7 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 **Evidence map v1.** The [grader-only evidence map](c02/v1/grader-evidence.md) pins official AWS references for matched qualitative checkpoints. Use December 19, 2026 as the reference date. The prompt below is shared across all five configurations. Regional rates, live capacity and independent grading remain pending.
 
-**Prompt.** For a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of the case reference date? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.
+**Prompt.** For a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of December 19, 2026? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.
 
 **Acceptance criteria.** Separate orchestration features from EC2 instance and networking constraints. Verify GPU scheduling requirements in both services, establish which scaling and multi-node capabilities depend on worker or workload configuration, and distinguish workload costs from service and operational costs. Give conditional recommendations for both workload types and cite limitations or counterexamples.
 
