@@ -1,0 +1,31 @@
+{
+  "activation_path": "pinned_source",
+  "metrics": {
+    "input_tokens": {"value": null, "reason": "host_unavailable"},
+    "output_tokens": {"value": null, "reason": "host_unavailable"},
+    "monetary_cost": {"value": null, "reason": "host_unavailable"}
+  },
+  "proxies": {
+    "http_transactions": {"value": 4},
+    "curl_operations": {"value": 3}
+  },
+  "artifacts": {
+    "capability_snapshot": {"capability_probes": 2},
+    "research_state": {
+      "actual_runtime": "multiagent",
+      "dispatch_records": [
+        {"id": "D1", "worker_id": "W1"},
+        {"id": "D2", "worker_id": "W1"},
+        {"id": "D3", "worker_id": null}
+      ]
+    },
+    "cost_ledger": {"entries": [{"status": "settled"}, {"status": "unknown"}]},
+    "evidence": [
+      {"source_id": "S1", "source_group": "G1", "consulted": true, "cited": true, "excerpt_checked": true},
+      {"source_id": "S1", "source_group": "G1", "consulted": true, "cited": true, "excerpt_checked": true},
+      {"source_id": "S2", "source_group": "G1", "consulted": true, "cited": true, "excerpt_checked": true},
+      {"source_id": "S3", "source_group": null, "consulted": true, "cited": false, "excerpt_checked": false}
+    ],
+    "adherence": {"budget_violations": 0}
+  }
+}
