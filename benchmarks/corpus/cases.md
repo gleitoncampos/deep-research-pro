@@ -14,11 +14,13 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C02 · AWS GPU workload placement
 
-**Prompt.** For a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of the case reference date? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.
+**Evidence map v1.** The [grader-only evidence map](c02/v1/grader-evidence.md) pins official AWS references for matched qualitative checkpoints. Use December 19, 2026 as the reference date. The prompt below is shared across all five configurations. Regional rates, live capacity and independent grading remain pending.
+
+**Prompt.** For a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of December 19, 2026? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.
 
 **Acceptance criteria.** Separate orchestration features from EC2 instance and networking constraints. Verify GPU scheduling requirements in both services, establish which scaling and multi-node capabilities depend on worker or workload configuration, and distinguish workload costs from service and operational costs. Give conditional recommendations for both workload types and cite limitations or counterexamples.
 
-**Evidence to freeze.** AWS ECS GPU workload documentation, Amazon EKS accelerated workload documentation, EC2 instance and interconnect documentation, autoscaling documentation and relevant regional pricing snapshots. Map each central feature or cost claim to a dated section and the conditions under which it holds.
+**Evidence still needed.** A dated N. Virginia price and capacity supplement is required for conclusions that depend on numerical pricing or available GPU capacity.
 
 ## C03 · Low-cost LLM providers
 
@@ -68,8 +70,10 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C08 · Technical comparison
 
+**Offline packet v1.** The [contestant inputs](c08/v1/contestant/README.md) and [separate grader key](c08/v1/grader-key.md) cover three fictional workloads with evidence pinned to the official SQLite and DuckDB repositories. Share only the contestant directory with participants. Independent review and scored trials remain pending.
+
 **Prompt.** On a single workstation, when should a small team choose SQLite or DuckDB for a report that joins local tabular datasets and serves results to analysts? Compare ingestion, read and write behavior, query and concurrency needs, and operational constraints.
 
 **Acceptance criteria.** Separate transactional updates from analytical scans, document concurrency and file-format constraints for the pinned versions, and describe how the recommendation changes with concurrent writers, refresh frequency or datasets larger than memory. Distinguish documented behavior from performance measured under specific conditions.
 
-**Evidence to freeze.** Versioned project documentation and a public reproducible benchmark or documented constraints that illustrate the workload differences. Record hardware, dataset shape and settings for any performance numbers.
+**Evidence.** The packet contains documented constraints for SQLite 3.53.1 and DuckDB 2.0.1. No matched performance measurements are available.
