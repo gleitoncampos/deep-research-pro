@@ -14,6 +14,7 @@ from .runner import read_json, write_json
 
 
 CASE_FIELDS = ("case_id", "case_version", "evidence_snapshot_id")
+PACKET_SCHEMA_VERSION = 2
 
 
 def identifier(value: object, name: str) -> str:
@@ -51,6 +52,7 @@ def load_reports(manifest: Path) -> tuple[dict[str, str], list[tuple[str, bytes]
 def prepare_packet(manifest: Path, destination: Path, seed: int) -> None:
     case, reports = load_reports(manifest)
     random.Random(seed).shuffle(reports)
+    packet = {"schema_version": PACKET_SCHEMA_VERSION, **case, "packet_id": secrets.token_hex(16)}
     destination.mkdir(mode=0o700)
     completed = False
     try:
@@ -65,13 +67,13 @@ def prepare_packet(manifest: Path, destination: Path, seed: int) -> None:
             index.append({"output_id": output_id, "report": name})
             run_ids[output_id] = run_id
 
-        mapping = {"schema_version": 1, **case, "seed": seed, "run_ids": run_ids}
+        mapping = {**packet, "seed": seed, "run_ids": run_ids}
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
         descriptor = os.open(destination / "coordinator.json", flags, 0o600)
         with os.fdopen(descriptor, "w", encoding="utf-8") as file:
             json.dump(mapping, file, indent=2)
             file.write("\n")
-        write_json(graders / "index.json", {"schema_version": 1, **case, "reports": index})
+        write_json(graders / "index.json", {**packet, "reports": index})
         completed = True
     finally:
         if not completed:

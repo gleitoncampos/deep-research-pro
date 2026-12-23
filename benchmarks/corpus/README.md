@@ -1,6 +1,6 @@
 # Benchmark corpus and blinded scoring
 
-The [case catalog](cases.md) defines candidate prompts and acceptance criteria. Freeze each case's evidence before its first scored run. The [existing rubric](../../tests/benchmark-rubric.json) defines the weights and critical failures. This guide standardizes how graders apply those criteria.
+The [case catalog](cases.md) defines candidate prompts and acceptance criteria. Freeze each case's evidence before its first scored run. The [machine-readable rubric](rubric.json) defines the weights and critical failures. This guide standardizes how graders apply those criteria.
 
 ## Freeze the case
 
@@ -81,3 +81,13 @@ Use this structure for each scoring record. Keep run configuration and operation
 | Criterion | ID from the existing rubric, fraction, weight, rationale and supporting claim IDs |
 | Gate | ID from the existing rubric, pass/fail/unresolved, claim ID or section, locator and rationale |
 | Outcome | Weighted score or unresolved status with reason, gate decision, disagreements and adjudication record if applicable |
+
+### Summarize blinded numeric reviews
+
+Copy `packet_id`, `case_id`, `case_version` and `evidence_snapshot_id` from the grader index into a review JSON object. Add a `reviews` array. Each entry has the opaque `output_id`, a pseudonymous `grader_id`, a `scores` object keyed by all seven criterion IDs, and a `gates` object keyed by all four critical failure IDs. Use the [rubric](rubric.json) for the IDs. Use JSON null for an unresolved score and `pass`, `fail` or `unresolved` for gate verdicts. Retain rationales and claim checks in the separate review records.
+
+```sh
+python -m benchmarks.scoring /path/to/packet/graders/index.json /path/to/reviews.json
+```
+
+The summary keeps the individual reviews and reports each output's range when at least two weighted scores are available. It flags disagreements of at least 0.5 on a criterion, differences in gate verdicts, independently unresolved gates and failures on which the submitted reviewers agree. The `numeric_review_complete` field means two or more complete numeric submissions with no flagged criterion or gate disagreement and no unresolved gate. An agreed critical failure still blocks approval. Check claim-level disagreements and grader independence separately, and send disputed items for blinded adjudication. Each packet has a new ID so reviews from different assignments cannot be combined by accident.

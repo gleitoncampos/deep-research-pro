@@ -49,6 +49,7 @@ class BenchmarkBlindingTests(unittest.TestCase):
         self.assertEqual(index["evidence_snapshot_id"], "python-support-2026-06-30")
         self.assertNotIn("seed", index)
         self.assertEqual(mapping["seed"], 23)
+        self.assertEqual(index["packet_id"], mapping["packet_id"])
         files = [row["report"] for row in index["reports"]]
         self.assertEqual(set(p.name for p in grader.iterdir()), {*files, "index.json"})
         for entry in index["reports"]:
@@ -67,8 +68,10 @@ class BenchmarkBlindingTests(unittest.TestCase):
         self.assertEqual(self.prepare(first, "--seed", "4").returncode, 0)
         self.inputs["reports"].reverse()
         self.assertEqual(self.prepare(second, "--seed", "4").returncode, 0)
-        self.assertEqual((first / "coordinator.json").read_bytes(),
-                         (second / "coordinator.json").read_bytes())
+        first_key = json.loads((first / "coordinator.json").read_bytes())
+        second_key = json.loads((second / "coordinator.json").read_bytes())
+        self.assertEqual(first_key["run_ids"], second_key["run_ids"])
+        self.assertNotEqual(first_key["packet_id"], second_key["packet_id"])
 
     def test_existing_destination_is_untouched(self):
         destination = self.root / "existing"
