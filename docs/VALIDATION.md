@@ -5,6 +5,49 @@ Status: implementação e distribuição candidata, testes offline; qualidade de
 ## Verificação local
 Executar da raiz: `python -m unittest discover -s tests -v`. Testes utilizam fixtures sintéticas, sem rede. Os primeiros 70 testes foram reexecutados nesta retomada. A integração adiciona 8 testes (perfis, contratos de dados, links, rubrica, rejeição de claim omitido e retomada). Falhas RED observadas: `docs/VALIDATION.md` ausente, rubrica ausente, claim omitido aparecendo no corpo não rejeitado. Correções implementadas e suíte completa reexecutada; consultar `docs/OFFLINE-RESULTS.txt`.
 
+## Instalação e descoberta no Codex Cloud (2026-12-18)
+
+Registro da [issue #4](https://github.com/gleitoncampos/deep-research-pro/issues/4) para a revisão `43612a3138ebc9123fc2503ba0be2bc84b5f1b71`. Versões usadas no ensaio: Node.js 24.22.3, npm 11.19.1, Codex CLI 0.172.0-alpha.2 e Python 3.12.14.
+
+```sh
+# Em um diretório de teste gravável e separado do checkout:
+npx --yes skills@1.10.1 add https://github.com/gleitoncampos/deep-research-pro --agent codex --skill deep-research-pro --copy --yes
+cd .agents/skills/deep-research-pro
+python -m unittest discover -s tests -v
+```
+
+- **Instalação.** O instalador copiou 67 arquivos para `.agents/skills/deep-research-pro`. Todos coincidiram byte a byte com os arquivos versionados na revisão acima. Os 47 links diretos em `SKILL.md` resolveram na cópia instalada, e os 78 testes passaram. A suíte usou apenas a biblioteca padrão do Python, sem Firecrawl nem credenciais de provedores.
+- **Descoberta.** Um processo novo de `codex app-server --listen stdio://` retornou a skill habilitada no caminho instalado. Após `initialize` e `initialized`, a consulta `skills/list` usou o diretório de teste em `cwds` e `forceReload: true`. No sandbox padrão, o app server falhou ao abrir o banco SQLite de estado fora do workspace. A mesma consulta funcionou com autorização para executar o diagnóstico fora do sandbox.
+- **Invocação.** O diagnóstico local `codex debug prompt-input '$deep-research-pro'` não exibiu o caminho nem o texto da skill. O ensaio não enviou solicitações ao modelo, portanto o carregamento durante uma conversa nova permanece em aberto.
+- **Fallback.** Os helpers da cópia instalada confirmaram, offline, que o modo automático seleciona Native na ausência de delegação, que Multiagent explícito ou isolamento obrigatório bloqueiam a execução sem delegação e que a falta de evidência necessária produz resultado parcial. A recuperação de fontes em uma sessão com rede restrita ainda precisa de um ensaio real.
+
+Claude Code e Kiro CLI não estavam disponíveis nesse ensaio de instalação. A ativação no ChatGPT permanece pendente. O ensaio de delegação do Codex Cloud está registrado abaixo.
+
+## Ensaio de delegação no Codex Cloud (2026-12-19)
+
+Registro parcial da [issue #9](https://github.com/gleitoncampos/deep-research-pro/issues/9). O coordenador carregou as instruções da skill pela fonte local e usou o perfil Light com delegação real. A tarefa foi auditar o [caso offline C06 v1](../benchmarks/corpus/c06/v1/contestant/README.md), com data de referência de 30 de junho de 2026. O limite operacional foi de dois despachos e zero chamadas externas pelos agentes. Firecrawl não foi usado.
+
+| Papel | Execução observada |
+| --- | --- |
+| Pesquisador | Um agente em contexto novo recebeu o pacote do participante. Entregou três disposições da tabela, a análise da cobertura downstream, localizadores e limites. |
+| Verificador | Outro agente em contexto novo recebeu as alegações do pesquisador. Conferiu o apoio semântico nas fontes fornecidas e distinguiu as datas da última versão de segurança e do fim de suporte, além de qualificar a situação downstream. |
+
+Os dois despachos retornaram resultados. Os agentes relataram que usaram somente os arquivos locais autorizados para a tarefa. A verificação confirmou o fim do suporte upstream de Python 3.8 e 3.9 na data de referência, a permanência de 3.10 na fase de atualizações de segurança e a ausência de evidência sobre a cobertura downstream do pacote não identificado. O ambiente compartilha armazenamento entre agentes. As instruções de escopo não impuseram isolamento do sistema de arquivos.
+
+Tokens e custo do host ficaram desconhecidos. O verificador recebeu as alegações, portanto a checagem não constitui avaliação cega. O ensaio verificou despacho e separação de pesquisador e verificador em um host. A ativação da skill instalada, a recuperação de falhas, o fallback Native em execução real e os outros hosts continuam em aberto.
+
+## Fallback por fonte autorizada com rede restrita (2026-12-19)
+
+Em uma instância Codex Cloud com política de rede restrita aplicada, a tentativa de recuperar a [documentação de GPU no ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) recebeu HTTP 403 no túnel CONNECT do proxy. Nenhum documento do destino foi recebido. O acesso Git por HTTPS ao repositório do mantenedor continuou autorizado.
+
+Em um diretório de teste vazio, usei `git init`, busquei a revisão exata com o comando abaixo, confirmei que `FETCH_HEAD` correspondia a ela e fiz checkout destacado. Os 47 links diretos da skill resolveram localmente e os 78 testes offline passaram no checkout recuperado.
+
+```sh
+git fetch --no-tags --depth=1 https://github.com/gleitoncampos/deep-research-pro.git 43612a3138ebc9123fc2503ba0be2bc84b5f1b71
+```
+
+Isso verifica a disponibilidade dos arquivos para carregamento manual pela rota permitida. A documentação AWS ausente continua sendo uma lacuna para uma comparação de GPU. A ativação em uma sessão nova e uma pesquisa ao vivo sob essa política ainda precisam ser testadas.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|

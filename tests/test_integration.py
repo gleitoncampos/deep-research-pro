@@ -27,7 +27,7 @@ class IntegrationTests(unittest.TestCase):
    x=json.loads(p.read_text()); self.assertIsInstance(x,list if p.stem in lists else dict)
   state=json.loads((ROOT/'templates/research-state.json').read_text()); self.assertEqual(state['schema_version'],'4.0.0')
  def test_rubric(self):
-  r=json.loads((ROOT/'tests/benchmark-rubric.json').read_text()); self.assertEqual(list(r['weights'].values()),[25,20,15,15,10,10,5]); self.assertEqual(sum(r['weights'].values()),100); self.assertEqual(len(r['critical_failures']),4); self.assertEqual(len(r['benchmark_tasks']),4)
+  r=json.loads((ROOT/'benchmarks/corpus/rubric.json').read_text()); self.assertEqual(list(r['weights'].values()),[25,20,15,15,10,10,5]); self.assertEqual(sum(r['weights'].values()),100); self.assertEqual(len(r['critical_failures']),4); self.assertEqual(len(r['benchmark_tasks']),4)
  def test_light_definitive_source(self):
   o=parse_options('light fact-check'); self.assertEqual(approval_gate(o['profile'],o['approval'],True,False),'proceed'); self.assertEqual(plan_runtime('auto',False),'native'); self.assertTrue(provider_plan({'search':['native'],'fetch':['native']},'adaptive',declined=True)['can_research']); self.assertFalse(provider_plan({'search':['native'],'fetch':['native']},'adaptive',declined=True)['suggest_firecrawl']);
   ledger=BudgetTracker(config()['providers']['firecrawl']['profile_limits']['light']); self.assertTrue(ledger.reserve('fixture','collection','firecrawl',20)); self.assertFalse(ledger.reserve('excess','collection','firecrawl',1)); ledger.settle('fixture',None); self.assertIsNone(ledger.snapshot()['entries'][0]['actual'])
