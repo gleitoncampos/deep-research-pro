@@ -6,7 +6,7 @@ Roles:
 - Researcher: collect primary/authoritative evidence for assigned thread; trace origins, include counterevidence, claim IDs, locators, dates, conflicts, costs, remaining gaps. Write `research_notes/<thread>.md` and structured evidence; do not synthesize beyond scope.
 - Adversarial investigator: deliberately test competing explanations/falsifiers, source conflicts and omitted evidence; Deep dedicated. Do not seek disagreement for its own sake.
 - Methodological critic: assess validity of design, causality and evidence strength; Deep dedicated, others when warranted.
-- Claim verifier: check sources, excerpts and semantic entailment, qualifications, date/version, source independence and provenance; record exact evidence IDs, review verdict and rationale. Separate from collectors in Standard/Deep.
+- Claim verifier: check sources, excerpts and semantic entailment, qualifications, date/version; record exact evidence IDs, review verdict and rationale. Separate from collectors in Standard/Deep.
 - Writer: fresh context when supported, read all notes/claims/coverage. Synthesize approved question, include conflict and limitations, cite near claims, don't add unsupported facts.
 - Final reviewer: distinct from writer and collection in Standard/Deep; assess all central claims (all material claims Standard/Deep), contradictions, coverage, cost and gate failures. Return actionable findings; coordinator dispatches corrections within caps.
 
