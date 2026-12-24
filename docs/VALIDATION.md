@@ -2,6 +2,20 @@
 
 Status: implementação e distribuição candidata, testes offline; qualidade de pesquisa live e isolamento multiagente ainda não certificados. Nenhuma execução paga, nenhuma delegação real, nenhuma instalação externa.
 
+## Matriz de status da validação
+
+Uma célula diz `verificado` só quando a seção citada afirma aquele resultado, naquele host e naquela data. Resultado incompleto aparece como `parcial`, com o que falta. `pendente` significa que o ensaio ainda não foi feito.
+
+| Host | Instalação | Descoberta | Invocação nativa em sessão nova | Despacho multiagente | Fallback Native | Rede restrita |
+|---|---|---|---|---|---|---|
+| Codex Cloud | verificado ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | verificado ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | pendente | parcial: despacho e separação de papéis em um ensaio Light; recuperação de falha e reserva de orçamento pendentes ([2026-12-19](#ensaio-de-delegação-no-codex-cloud-2026-12-19)) | parcial: só helpers offline; execução real pendente ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | parcial: arquivos disponíveis pela rota Git; ativação em sessão nova e pesquisa ao vivo pendentes ([2026-12-19](#fallback-por-fonte-autorizada-com-rede-restrita-2026-12-19)) |
+| Codex CLI local | pendente | pendente | pendente | pendente | pendente | pendente |
+| Claude Code | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23)) | pendente | pendente | pendente | pendente | pendente |
+| Kiro CLI | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23)) | pendente | pendente | pendente | pendente | pendente |
+| ChatGPT | pendente | pendente | pendente | pendente | pendente | pendente |
+
+Nenhum provedor é obrigatório. Em `config.json`, nenhuma entrada de `providers` declara `required: true` (Firecrawl tem `required: false`), e os 7 testes de `tests/test_provider_fallback.py` passam (2026-12-24).
+
 ## Verificação local
 Executar da raiz: `python -m unittest discover -s tests -v`. Testes utilizam fixtures sintéticas, sem rede. Os primeiros 70 testes foram reexecutados nesta retomada. A integração adiciona 8 testes (perfis, contratos de dados, links, rubrica, rejeição de claim omitido e retomada). Falhas RED observadas: `docs/VALIDATION.md` ausente, rubrica ausente, claim omitido aparecendo no corpo não rejeitado. Correções implementadas e suíte completa reexecutada; consultar `docs/OFFLINE-RESULTS.txt`.
 
