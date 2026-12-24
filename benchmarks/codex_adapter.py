@@ -17,19 +17,22 @@ from .codex_events import import_events
 from .runner import VARIANTS, read_json, validate_budget
 
 
-CODEX_VERSION = "codex-cli 0.172.0-alpha.2"
+CODEX_VERSION = "codex-cli 0.178.0"
 DRP_SOURCE = "https://github.com/gleitoncampos/deep-research-pro"
 BERKOPEC_SOURCE = "https://github.com/nateberkopec/agent-stuff"
 DRP_PATHS = ("SKILL.md", "config.json", "profiles", "references", "providers", "templates", "scripts")
 BERKOPEC_PATH = "skills/deep-research"
 INPUT_SUFFIXES = {".md", ".txt", ".csv", ".json"}
 EXEC_FLAGS = (
-    "--ask-for-approval", "never", "--no-daemon", "exec",
+    "--no-daemon", "exec",
     "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
+    "-c", 'approval_policy="never"', "-c", "suppress_unstable_features_warning=true",
     "--sandbox", "read-only", "--enable", "skip_host_skill_discovery",
     "--disable", "apps", "--disable", "plugins", "--disable", "hooks",
     "--disable", "skill_search", "--disable", "multi_agent",
-    "--disable", "multi_agent_v2", "-c", 'web_search="disabled"',
+    "--disable", "multi_agent_v2", "--disable", "browser_use",
+    "--disable", "browser_use_external", "--disable", "in_app_browser",
+    "--disable", "computer_use", "-c", 'web_search="disabled"',
     "-c", 'model_provider="openai"',
 )
 MAX_ENTRY_BYTES = 1024 * 1024

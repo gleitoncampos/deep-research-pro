@@ -34,7 +34,7 @@ import sys
 
 arguments = sys.argv[1:]
 if arguments == ["--version"]:
-    print("codex-cli 0.172.0-alpha.2")
+    print("codex-cli 0.178.0")
     sys.exit(0)
 
 instruction = Path("skill/SKILL.md")
@@ -60,7 +60,7 @@ for event in [
         self.entry = {
             "model": "pinned-test-model",
             "provider": "openai",
-            "harness": "codex-cli 0.172.0-alpha.2",
+            "harness": "codex-cli 0.178.0",
             "network_policy": "closed-input",
             "prompt": "What does the supplied evidence establish?\nState its limits.",
             "budget": {"timeout_seconds": 5},
@@ -121,8 +121,12 @@ for event in [
         self.assertIn(self.entry["prompt"], call["prompt"])
         self.assertIn("Closed evidence packet.", call["input"])
         for flag in ("--no-daemon", "--ignore-user-config", "--ephemeral", "read-only",
-                     "skip_host_skill_discovery", 'web_search="disabled"', self.entry["model"]):
+                     "skip_host_skill_discovery", 'web_search="disabled"', 'approval_policy="never"',
+                     "suppress_unstable_features_warning=true", self.entry["model"]):
             self.assertIn(flag, call["arguments"])
+        pairs = set(zip(call["arguments"], call["arguments"][1:]))
+        for feature in ("browser_use", "browser_use_external", "in_app_browser", "computer_use"):
+            self.assertIn(("--disable", feature), pairs)
         report, = self.reports.iterdir()
         self.assertEqual(report.name, "r001-baseline.md")
         self.assertEqual(report.read_text(encoding="utf-8"), "# Findings\nA test report.\n")
