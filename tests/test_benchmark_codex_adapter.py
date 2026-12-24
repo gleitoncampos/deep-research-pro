@@ -122,7 +122,7 @@ for event in [
         self.assertIn("Closed evidence packet.", call["input"])
         for flag in ("--no-daemon", "--ignore-user-config", "--ephemeral", "read-only",
                      "skip_host_skill_discovery", 'web_search="disabled"', 'approval_policy="never"',
-                     self.entry["model"]):
+                     "suppress_unstable_features_warning=true", self.entry["model"]):
             self.assertIn(flag, call["arguments"])
         report, = self.reports.iterdir()
         self.assertEqual(report.name, "r001-baseline.md")

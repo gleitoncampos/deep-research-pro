@@ -26,7 +26,7 @@ INPUT_SUFFIXES = {".md", ".txt", ".csv", ".json"}
 EXEC_FLAGS = (
     "--no-daemon", "exec",
     "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
-    "-c", 'approval_policy="never"',
+    "-c", 'approval_policy="never"', "-c", "suppress_unstable_features_warning=true",
     "--sandbox", "read-only", "--enable", "skip_host_skill_discovery",
     "--disable", "apps", "--disable", "plugins", "--disable", "hooks",
     "--disable", "skill_search", "--disable", "multi_agent",
