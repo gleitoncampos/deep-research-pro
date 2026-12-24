@@ -48,6 +48,17 @@ git fetch --no-tags --depth=1 https://github.com/gleitoncampos/deep-research-pro
 
 Isso verifica a disponibilidade dos arquivos para carregamento manual pela rota permitida. A documentação AWS ausente continua sendo uma lacuna para uma comparação de GPU. A ativação em uma sessão nova e uma pesquisa ao vivo sob essa política ainda precisam ser testadas.
 
+## Instalação local para Claude Code e Kiro CLI (2026-12-23)
+
+Registro parcial da [issue #4](https://github.com/gleitoncampos/deep-research-pro/issues/4). O instalador rodou em um container `node:22-bookworm-slim` com Node.js 22.23.5 e npm 10.9.9, em um diretório de teste vazio. O repositório público estava na revisão `a89e52d36ab363dfc88554312df9df858c8fa65f`.
+
+```sh
+npx --yes skills@1.10.1 add https://github.com/gleitoncampos/deep-research-pro --agent claude-code kiro-cli --skill deep-research-pro --copy --yes
+```
+
+- **Instalação.** O instalador copiou a skill para `.claude/skills/deep-research-pro` e `.kiro/skills/deep-research-pro`. Cada cópia tem os 108 arquivos versionados na revisão acima, todos idênticos byte a byte e sem arquivos extras. Os 47 links diretos em `SKILL.md` resolveram nas duas cópias, e os 110 testes passaram em cada uma com Python 3.14.4.
+- **Descoberta e invocação.** O ensaio não abriu sessão do Claude Code nem do Kiro CLI e não enviou solicitações a modelos. A listagem da skill pelo host e o carregamento em uma sessão nova continuam pendentes nos dois hosts.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|
