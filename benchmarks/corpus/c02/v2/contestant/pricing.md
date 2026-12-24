@@ -14,7 +14,7 @@ The Amazon EKS pricing page, section "Amazon EKS cluster pricing", states the fo
 
 The AWS Price List API file for Amazon EKS, published December 15, 2026, corroborates the base fee. SKU `ZYWMR684YSMFHWEU`, usage type `USE1-AmazonEKS-Hours:perCluster`, "Amazon EKS cluster usage in US East (N. Virginia)", is $0.10 per hour, effective December 1, 2026. SKU `M7977BSVFGDUJZ67` is the extended support add-on at $0.50 per hour, which matches the $0.60 total.
 
-Source: [Amazon EKS pricing](https://aws.amazon.com/eks/pricing/) · [AWS Price List, AmazonEKS, current](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEKS/current/index.json)
+Source: [Amazon EKS pricing](https://aws.amazon.com/eks/pricing/) · [AWS Price List, AmazonEKS, version 20261215231041, us-east-1](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEKS/20261215231041/us-east-1/index.json)
 
 ## P2 · Amazon ECS orchestration fee
 
@@ -26,7 +26,7 @@ The Amazon ECS pricing page, sections "Pricing overview", "Amazon ECS compute op
 
 The AWS Price List API file for Amazon ECS, published December 10, 2026, lists management-hour usage types for ECS Managed Instances. It has no per-cluster or control-plane usage type.
 
-Source: [Amazon ECS pricing](https://aws.amazon.com/ecs/pricing/) · [AWS Price List, AmazonECS, current](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/index.json)
+Source: [Amazon ECS pricing](https://aws.amazon.com/ecs/pricing/) · [AWS Price List, AmazonECS, version 20261210175500, us-east-1](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/20261210175500/us-east-1/index.json)
 
 ## P3 · EC2 g5 On-Demand Linux prices
 
