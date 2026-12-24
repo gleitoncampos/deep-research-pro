@@ -10,6 +10,17 @@ class ConfigTests(unittest.TestCase):
   self.assertEqual(c['providers']['firecrawl']['profile_limits'],{'light':20,'standard':50,'deep':100}); self.assertFalse(c['providers']['firecrawl']['required'])
  def test_weights(self):
   c=json.loads((ROOT/'config.json').read_text()); self.assertEqual(c['phase_weights'],dict(reconnaissance=15,collection=50,counterevidence=20,reserve=15))
+ def test_profiles_hold_no_provider_specific_cost(self):
+  c=json.loads((ROOT/'config.json').read_text()); names=set(c['providers'])|({p.stem for p in (ROOT/'providers').glob('*.md')}-{'capability-contract','generic-provider'})|{'openai','anthropic','exa','tavily','serpapi'}
+  texts=[json.dumps(c['profiles'])]+[(ROOT/'profiles'/f'{p}.md').read_text() for p in ('light','standard','deep')]
+  for text in texts:
+   low=text.lower()
+   for name in names:
+    with self.subTest(name=name):self.assertNotIn(name,low)
+   for token in ('$','usd','price','credit'):
+    with self.subTest(token=token):self.assertNotIn(token,low)
+ def test_standard_documents_expansion_and_stopping(self):
+  s=(ROOT/'profiles'/'standard.md').read_text(); self.assertIn('Go past 20 sources only while a material claim stays unsupported or contested, or a coverage dimension stays empty; record each trigger.',s); self.assertIn('Stop by the gap-closure rules in methodology.',s)
  def test_entrypoint(self):
   s=(ROOT/'SKILL.md').read_text(); self.assertTrue(s.startswith('---\nname: deep-research-pro\n')); self.assertTrue(all((ROOT/'profiles'/f'{p}.md').is_file() for p in ('light','standard','deep')))
  def test_parser_order(self):
