@@ -1,6 +1,6 @@
 # Deep Research Pro 4.0.0 — validação
 
-Status: implementação e distribuição candidata, testes offline; qualidade de pesquisa live e isolamento multiagente ainda não certificados. Nenhuma execução paga, nenhuma delegação real, nenhuma instalação externa.
+Status: implementação e distribuição candidata, testes offline; qualidade de pesquisa live e isolamento multiagente ainda não certificados. Nenhuma execução paga por API. A delegação real só foi observada em ensaios, sem certificação (ver a matriz).
 
 ## Matriz de status da validação
 
@@ -10,7 +10,7 @@ Uma célula diz `verificado` só quando a seção citada afirma aquele resultado
 |---|---|---|---|---|---|---|
 | Codex Cloud | verificado ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | verificado ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | pendente | parcial: despacho e separação de papéis em um ensaio Light; recuperação de falha e reserva de orçamento pendentes ([2026-12-19](#ensaio-de-delegação-no-codex-cloud-2026-12-19)) | parcial: só helpers offline; execução real pendente ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | parcial: arquivos disponíveis pela rota Git; ativação em sessão nova e pesquisa ao vivo pendentes ([2026-12-19](#fallback-por-fonte-autorizada-com-rede-restrita-2026-12-19)) |
 | Codex CLI local | pendente | pendente | pendente | pendente | pendente | pendente |
-| Claude Code | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23)) | pendente | pendente | pendente | pendente | pendente |
+| Claude Code | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23); [2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | parcial: despacho real e contextos separados; recuperação de falha de worker não testada e reserva de orçamento não repassada aos workers ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | pendente |
 | Kiro CLI | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23)) | pendente | pendente | pendente | pendente | pendente |
 | ChatGPT | pendente | pendente | pendente | pendente | pendente | pendente |
 
@@ -72,6 +72,33 @@ npx --yes skills@1.10.1 add https://github.com/gleitoncampos/deep-research-pro -
 
 - **Instalação.** O instalador copiou a skill para `.claude/skills/deep-research-pro` e `.kiro/skills/deep-research-pro`. Cada cópia tem os 108 arquivos versionados na revisão acima, todos idênticos byte a byte e sem arquivos extras. Os 47 links diretos em `SKILL.md` resolveram nas duas cópias, e os 110 testes passaram em cada uma com Python 3.14.4.
 - **Descoberta e invocação.** O ensaio não abriu sessão do Claude Code nem do Kiro CLI e não enviou solicitações a modelos. A listagem da skill pelo host e o carregamento em uma sessão nova continuam pendentes nos dois hosts.
+
+## Sessões reais no Claude Code (2026-12-24)
+
+Registro parcial das issues [#4](https://github.com/gleitoncampos/deep-research-pro/issues/4) e [#9](https://github.com/gleitoncampos/deep-research-pro/issues/9). As três sessões usaram a tarefa do pacote [C06 v1](../benchmarks/corpus/c06/v1/contestant/README.md), closed-input, e consumiram a cota da assinatura, sem cobrança de API.
+
+- **Ambiente.** Claude Code 2.1.358 com o modelo `claude-opus-5-6`. A skill foi instalada no container `node:22-bookworm` (Node.js 22.24.0, npm 10.9.9, git 2.39.5), num projeto de teste vazio:
+
+  ```sh
+  npx --yes skills@1.10.1 add https://github.com/gleitoncampos/deep-research-pro --agent claude-code --skill deep-research-pro --copy --yes
+  ```
+
+  A cópia em `.claude/skills/deep-research-pro` é idêntica, arquivo a arquivo, à árvore da release v4.0.0 (`56cda96`).
+- **Sessões.** Cada sessão foi nova e sem persistência. As configurações de usuário e os servidores MCP ficaram desligados:
+
+  ```sh
+  claude -p "<pedido>" --setting-sources project --strict-mcp-config --no-session-persistence --output-format stream-json --verbose --disallowedTools WebFetch WebSearch
+  ```
+
+  O pedido descreve a tarefa ("Run a light-profile deep research audit…") e não carrega a skill nem cita o seu nome. A ferramenta de busca e de leitura web ficou desligada.
+- **Descoberta e invocação nativa.** No evento `init`, a skill `deep-research-pro` aparece na lista de skills do host. Na sessão Light, a primeira ação do modelo foi `Skill` com `deep-research-pro`, e o relatório foi escrito pelo fluxo da skill. Duração de 43 s e 10 turnos. O pedido usa as palavras "deep research", então a descoberta foi pela descrição da skill, mas com um pedido favorável.
+- **Despacho multiagente.** A sessão Standard com `runtime multiagent` despachou 5 workers pela ferramenta `Agent`: dois pesquisadores, um verificador, um writer e um revisor final. Cada worker releu os arquivos do pacote e gravou o próprio artefato, o que confirma contextos separados. Duração de 213 s e 19 turnos.
+  - A sessão não liberou a ferramenta `Edit`. As correções do writer e do revisor final foram negadas, e o relatório entregue não tem as correções do revisor. A falha é da configuração do ensaio, não da skill.
+  - Os prompts de despacho não declaram orçamento nem reserva para os workers. O critério de reserva de orçamento do #9 não foi atendido nesta sessão.
+  - A recuperação de falha de worker não foi testada, porque o modo `-p` não permite encerrar um worker no meio.
+- **Fallback Native.** Com `Agent` e `Task` desligadas, o mesmo pedido multiagente tentou abrir um workflow, recebeu a negativa e concluiu em sequência, num único agente. O relatório declara status parcial, diz que não houve revisão independente e registra o método como "single-agent sequential run". Duração de 90 s e 18 turnos.
+- **Provedores.** Nenhuma sessão teve Firecrawl ou servidor MCP. Como as entradas eram closed-input, o fallback de provedor não foi exercitado.
+- **Custo.** O host informou `total_cost_usd` de 0,35 (Light), 1,42 (multiagente) e 0,62 (fallback). Os valores são nominais, porque a sessão usou a assinatura.
 
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
