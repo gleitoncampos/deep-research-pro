@@ -135,3 +135,65 @@ class BenchmarkRunnerTests(unittest.TestCase):
         self.assertNotEqual(self.execute().returncode, 0)
         time.sleep(0.8)
         self.assertFalse(marker.exists())
+
+
+class AblationPlanTests(unittest.TestCase):
+    def manifest(self, ablations):
+        pin = {"source": "fixture-drp", "revision": "a" * 40}
+        return {
+            "model": "offline-fixture-v1", "provider": "offline-fixture", "harness": "fixture-adapter/1.0",
+            "network_policy": "offline", "prompt": "Explain this public fixture.",
+            "budget": {"timeout_seconds": 2}, "repeats": 2, "seed": 19,
+            "variants": {"standard": pin}, "ablations": ablations,
+        }
+
+    def ablation(self, **changes):
+        return {"source": "fixture-drp", "revision": "b" * 40, "removes": ["references/coverage-audit.md"], **changes}
+
+    def test_ablation_manifest_plans_standard_and_each_ablation(self):
+        from benchmarks.runner import build_plan
+        runs = build_plan(self.manifest({"coverage-audit": self.ablation()}))
+        self.assertEqual({r["variant"] for r in runs}, {"standard", "ablate-coverage-audit"})
+        self.assertEqual(len(runs), 4)
+        self.assertIn("r002-ablate-coverage-audit", {r["run_id"] for r in runs})
+
+    def test_ablation_rejects_unknown_component(self):
+        from benchmarks.runner import build_plan
+        with self.assertRaisesRegex(ValueError, "unknown ablation component"):
+            build_plan(self.manifest({"made-up": self.ablation()}))
+
+    def test_ablation_requires_removes_list(self):
+        from benchmarks.runner import build_plan
+        with self.assertRaisesRegex(ValueError, "removes"):
+            build_plan(self.manifest({"coverage-audit": self.ablation(removes=[])}))
+
+    def test_ablation_revision_must_differ_from_standard_and_other_ablations(self):
+        from benchmarks.runner import build_plan
+        with self.assertRaisesRegex(ValueError, "distinct commit"):
+            build_plan(self.manifest({"coverage-audit": self.ablation(revision="a" * 40)}))
+        with self.assertRaisesRegex(ValueError, "distinct commit"):
+            build_plan(self.manifest({"coverage-audit": self.ablation(), "hypothesis-design": self.ablation()}))
+
+    def test_ablation_removes_must_be_unique_repository_paths(self):
+        from benchmarks.runner import build_plan
+        for removes in (["SKILL.md", "SKILL.md"], ["/etc/passwd"], ["../outside.md"], ["references/../SKILL.md"]):
+            with self.subTest(removes=removes), self.assertRaisesRegex(ValueError, "removes"):
+                build_plan(self.manifest({"coverage-audit": self.ablation(removes=removes)}))
+
+    def test_ablation_requires_the_standard_source(self):
+        from benchmarks.runner import build_plan
+        with self.assertRaisesRegex(ValueError, "source"):
+            build_plan(self.manifest({"coverage-audit": self.ablation(source="other")}))
+
+    def test_ablation_manifest_allows_only_standard_variant(self):
+        from benchmarks.runner import build_plan
+        manifest = self.manifest({"coverage-audit": self.ablation()})
+        manifest["variants"]["light"] = manifest["variants"]["standard"]
+        with self.assertRaisesRegex(ValueError, "standard"):
+            build_plan(manifest)
+
+    def test_ablation_entry_pin_omits_removes(self):
+        from benchmarks.runner import build_plan
+        runs = build_plan(self.manifest({"coverage-audit": self.ablation()}))
+        run = next(r for r in runs if r["variant"] == "ablate-coverage-audit")
+        self.assertEqual(run["skill"], {"source": "fixture-drp", "revision": "b" * 40})

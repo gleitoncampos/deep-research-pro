@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 from .codex_events import import_events
-from .runner import VARIANTS, read_json, validate_budget
+from .runner import ABLATION_COMPONENTS, VARIANTS, read_json, validate_budget
 
 
 CODEX_VERSION = "codex-cli 0.178.0"
@@ -43,7 +43,8 @@ def validate_run(entry: object) -> dict:
         raise ValueError("expected one runner plan entry")
     variant = entry.get("variant")
     repeat = entry.get("repeat")
-    if variant not in VARIANTS or type(repeat) is not int or not 1 <= repeat <= 100:
+    ablations = {f"ablate-{component}" for component in ABLATION_COMPONENTS}
+    if variant not in (*VARIANTS, *ablations) or type(repeat) is not int or not 1 <= repeat <= 100:
         raise ValueError("expected a supported variant and runner repeat")
     if entry.get("run_id") != f"r{repeat:03d}-{variant}":
         raise ValueError("run ID does not match the runner variant and repeat")
@@ -193,8 +194,9 @@ def make_prompt(run: dict) -> str:
             "sequentially and disclose any skipped phase that requires delegation or external retrieval.\n"
         )
     else:
+        profile = "standard" if variant.startswith("ablate-") else variant
         instructions += (
-            f"Manually load skill/SKILL.md for Deep Research Pro. Use profile {variant}, "
+            f"Manually load skill/SKILL.md for Deep Research Pro. Use profile {profile}, "
             "runtime native and autonomous approval for this defined benchmark task. "
             "Respect the closed-input and sequential controls above.\n"
         )
