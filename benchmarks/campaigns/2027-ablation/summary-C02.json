@@ -1,0 +1,236 @@
+{
+  "case": "C02",
+  "variants": {
+    "ablate-adversarial-search": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 80.4167,
+        "min": 75.625,
+        "max": 86.25,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 30.3254,
+        "min": 28.217391099999077,
+        "max": 32.531097334009246,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 39010.3333,
+        "min": 38886,
+        "max": 39137,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    },
+    "ablate-coverage-audit": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 63.9583,
+        "min": 41.25,
+        "max": 76.25,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 22.2975,
+        "min": 13.642127212006017,
+        "max": 26.928856024998822,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 25413.0,
+        "min": 10765,
+        "max": 38794,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    },
+    "ablate-hypothesis-design": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 53.9583,
+        "min": 7.5,
+        "max": 78.125,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 20.2063,
+        "min": 3.7223299749894068,
+        "max": 28.92652846701094,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 25630.0,
+        "min": 10225,
+        "max": 38927,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    },
+    "ablate-independent-writer": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 77.9167,
+        "min": 61.875,
+        "max": 87.5,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 27.6224,
+        "min": 22.21126379701309,
+        "max": 30.83084165400942,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 34216.6667,
+        "min": 25393,
+        "max": 38986,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    },
+    "ablate-semantic-validation": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 83.9583,
+        "min": 76.25,
+        "max": 88.125,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 28.3719,
+        "min": 27.319865577999735,
+        "max": 30.12391227899934,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 31518.0,
+        "min": 27726,
+        "max": 39074,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    },
+    "ablate-source-provenance": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 71.6667,
+        "min": 45.625,
+        "max": 85.0,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 24.1462,
+        "min": 13.84406766500615,
+        "max": 30.726280467992183,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 29597.0,
+        "min": 10791,
+        "max": 39114,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    },
+    "standard": {
+      "runs": 3,
+      "failed": [],
+      "unscored": [],
+      "quality": {
+        "mean": 81.25,
+        "min": 77.5,
+        "max": 85.625,
+        "n": 3
+      },
+      "latency_seconds": {
+        "mean": 28.0888,
+        "min": 27.27038625901332,
+        "max": 28.621590906986967,
+        "n_measured": 3,
+        "n_null": 0
+      },
+      "monetary_cost": {
+        "mean": null,
+        "min": null,
+        "max": null,
+        "n_measured": 0,
+        "n_null": 3,
+        "currency": null
+      },
+      "codex_thread_tokens": {
+        "mean": 35423.0,
+        "min": 28113,
+        "max": 39177,
+        "n_measured": 3,
+        "n_null": 0
+      }
+    }
+  }
+}
