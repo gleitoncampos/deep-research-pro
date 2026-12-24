@@ -28,7 +28,7 @@ An ablation manifest compares the Standard profile with copies of Deep Research 
 }
 ```
 
-Valid components are `adversarial-search`, `hypothesis-design`, `source-provenance`, `independent-writer`, `coverage-audit`, `semantic-validation` and `model-routing`. Each ablation uses the standard variant's source, a full commit with the component removed, and a nonempty `removes` list of the paths that commit deletes or edits. The plan runs `standard` and `ablate-<component>` in each repeat. The plan entry carries only the source and revision; `removes` stays in the manifest as the record to check with `git diff --name-only`. The Codex CLI adapter runs every ablation with the Standard profile.
+Valid components are `adversarial-search`, `hypothesis-design`, `source-provenance`, `independent-writer`, `coverage-audit`, `semantic-validation` and `model-routing`. Each ablation uses the standard variant's source, a full commit with the component removed that differs from the standard and every other ablation commit, and a nonempty `removes` list of the unique repository-relative paths that commit deletes or edits. The plan runs `standard` and `ablate-<component>` in each repeat. The plan entry carries only the source and revision; `removes` stays in the manifest as the record to check with `git diff --name-only`. The Codex CLI adapter runs every ablation with the Standard profile.
 
 ## Run a campaign
 

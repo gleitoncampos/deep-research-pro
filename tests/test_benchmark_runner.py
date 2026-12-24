@@ -167,6 +167,19 @@ class AblationPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "removes"):
             build_plan(self.manifest({"coverage-audit": self.ablation(removes=[])}))
 
+    def test_ablation_revision_must_differ_from_standard_and_other_ablations(self):
+        from benchmarks.runner import build_plan
+        with self.assertRaisesRegex(ValueError, "distinct commit"):
+            build_plan(self.manifest({"coverage-audit": self.ablation(revision="a" * 40)}))
+        with self.assertRaisesRegex(ValueError, "distinct commit"):
+            build_plan(self.manifest({"coverage-audit": self.ablation(), "hypothesis-design": self.ablation()}))
+
+    def test_ablation_removes_must_be_unique_repository_paths(self):
+        from benchmarks.runner import build_plan
+        for removes in (["SKILL.md", "SKILL.md"], ["/etc/passwd"], ["../outside.md"], ["references/../SKILL.md"]):
+            with self.subTest(removes=removes), self.assertRaisesRegex(ValueError, "removes"):
+                build_plan(self.manifest({"coverage-audit": self.ablation(removes=removes)}))
+
     def test_ablation_requires_the_standard_source(self):
         from benchmarks.runner import build_plan
         with self.assertRaisesRegex(ValueError, "source"):

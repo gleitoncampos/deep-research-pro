@@ -90,13 +90,17 @@ def validate_ablations(ablations: object, variants: object) -> dict[str, dict]:
         if (
             not isinstance(removes, list) or not removes
             or not all(isinstance(path, str) and path.strip() for path in removes)
+            or len(set(removes)) != len(removes)
+            or any(path.startswith("/") or ".." in path.split("/") for path in removes)
         ):
-            raise ValueError(f"{component} needs a nonempty removes list of paths")
+            raise ValueError(f"{component} needs a nonempty removes list of unique repository paths")
         pin = {name: entry[name] for name in ("source", "revision") if name in entry}
         if set(entry) != {"source", "revision", "removes"} or not is_pin(pin):
             raise ValueError(f"{component} needs a source, a full commit revision and removes")
         if pin["source"] != variants["standard"]["source"]:
             raise ValueError(f"{component} must use the standard variant's source")
+        if pin["revision"] in {seen["revision"] for seen in pins.values()}:
+            raise ValueError(f"{component} needs a distinct commit from standard and other ablations")
         pins[f"ablate-{component}"] = pin
     return pins
 
