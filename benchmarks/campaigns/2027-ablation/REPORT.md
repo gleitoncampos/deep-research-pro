@@ -1,8 +1,8 @@
 # Deep Research Pro v4.0.0 component ablation, C02
 
-Run on 2026-12-24. The Standard profile and six variants, each with one component removed, on the C02 closed-input case, three repeats each: 21 trials. Every count and statistic below comes from [`summary-C02.json`](summary-C02.json), produced by `python -m benchmarks.summary`, except the columns marked as computed from per-trial scores.
+Run on 2026-12-24. The Standard profile and six variants, each with one component removed, on the C02 closed-input case, three repeats each: 21 trials. Every count and statistic below comes from [`summary-C02.json`](summary-C02.json), produced by `python -m benchmarks.summary`, except the columns marked as computed from per-trial scores and the tool-call and spawn counts, which come from each trial's `result.json`.
 
-**Bottom line.** This campaign supports no claim that any single component changes quality. Three ablated trials never opened the inputs and account for the large drops in three means. Among trials that read the inputs, every ablation mean was within 6 points of Standard's, less than the 8.1-point spread across Standard's own three trials. The model also never opened the skill's `references/` files, so the study only measured removing the component's text from `SKILL.md` and `profiles/standard.md`.
+**Bottom line.** This campaign supports no claim that any single component changes quality. Three ablated trials never opened the inputs and account for the large drops in three means. Among trials that read the inputs, every ablation mean was within 6 points of Standard's, less than the 8.1-point spread across Standard's own three trials. In two diagnostic trials the model never opened the skill's `references/` files. If the scored trials behaved the same way, the study only measured removing the component's text from `SKILL.md` and `profiles/standard.md`.
 
 ## Setup
 
@@ -60,7 +60,7 @@ Three trials made no tool call. Each used about 10,000 input tokens and declined
 | `r001-ablate-source-provenance` | 13.8 | 45.6 | Answered without the packet and cited identifiers absent from it (`ECS-GPU`, `PRICE-EC2`) |
 | `r003-ablate-coverage-audit` | 13.6 | 41.3 | Answered without the packet and cited identifiers absent from it (`D1`–`D6`) |
 
-`r003-ablate-semantic-validation` read the inputs but wrote that the configuration and methodology files were not provided. It scored 76.3.
+`r003-ablate-semantic-validation` read the inputs but wrote that the configuration and methodology files referenced by `SKILL.md` were not provided. It scored 76.3.
 
 ## Critical failures
 
@@ -86,7 +86,7 @@ Kept separate from quality. Latency is the adapter's wall-clock time in seconds.
 | `ablate-semantic-validation` | 28.4 | 31,518 |
 | `ablate-source-provenance` | 24.1 | 29,597 |
 
-The lower means for coverage audit, hypothesis design and source provenance come from their non-reading trials. No trial spawned a worker (`codex_thread_spawn_attempts` was 0 in all 21 trials). The skill's delegation steps ran, if at all, as instructions the single thread followed, not as separate agents.
+The non-reading trials pull the coverage audit, hypothesis design and source provenance means down. Without them, source provenance averages 29.3 s and 39,000 tokens, above Standard; coverage audit averages 26.6 s and 32,737 tokens, and hypothesis design 28.4 s and 33,332 tokens, slightly below Standard on tokens. No trial spawned a worker (`codex_thread_spawn_attempts` was 0 in all 21 trials). The skill's delegation steps ran, if at all, as instructions the single thread followed, not as separate agents.
 
 ## What the model read
 
@@ -103,7 +103,7 @@ Neither opened a file under `references/` or `templates/`. If the scored trials 
   - Claude Code 2.1.358 with `claude-opus-5-6`. One headless session for the 21 reports, read-only file tools, no web tools, and personal instructions and memory excluded. Reasoning effort was not set: the script passes no effort flag and loads no user settings, so the host default applied.
   - Codex CLI 0.178.0 with `gpt-6-luna`, the same model as the participants. One session per report, with the operator's global `AGENTS.md` moved aside and a probe confirming no global instructions loaded. Reasoning effort was not set: `--ignore-user-config` drops the operator's configured effort, so the model default applied.
 - **Agreement.** The graders disagreed by 0.5 or more on at least one criterion for 4 of 21 outputs. They disagreed on a gate for 3 outputs. The maintainer adjudicated those three gate disagreements without knowing which trial wrote each output. Criterion disagreements were not adjudicated; the reported score averages both graders.
-- **Grader track record.** Across this campaign and the v4.0.0 campaign the maintainer adjudicated seven gate disagreements. The adjudication went against the Codex grader in six: all four in v4.0.0, and both fabricated citations here, which Codex passed. The seventh was the Claude grader's unresolved hidden-conflict gate above. The Codex grader was kept to preserve comparability; its gate verdicts should not be trusted without a second grader.
+- **Grader track record.** Across this campaign and the v4.0.0 campaign the maintainer adjudicated seven gate disagreements. The adjudication went against the Codex grader in six: all four in v4.0.0 (Codex passed the three adjudicated failures in C01 `r001-light` and C02 `r002-baseline` and `r003-baseline`, and failed a required section in a C01 report that the adjudication passed), and both fabricated citations here, which Codex passed. The seventh was the Claude grader's unresolved hidden-conflict gate above. The Codex grader was kept to preserve comparability; its gate verdicts should not be trusted without a second grader.
 - **Redaction.** Every variant is Deep Research Pro Standard, so no report named a comparator. Nothing was edited before blinding.
 
 ## Missing telemetry and limits
