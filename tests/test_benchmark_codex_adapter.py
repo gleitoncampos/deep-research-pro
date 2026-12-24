@@ -193,6 +193,16 @@ for event in [
             self.assertNotEqual(self.execute(*options).returncode, 0)
         self.assertFalse(self.capture.exists())
 
+    def test_ablation_variant_is_accepted_and_prompted_as_standard(self):
+        from benchmarks.codex_adapter import DRP_SOURCE, make_prompt, validate_run
+        entry = validate_run({
+            **self.entry, "run_id": "r001-ablate-coverage-audit", "variant": "ablate-coverage-audit",
+            "skill": {"source": DRP_SOURCE, "revision": "b" * 40},
+        })
+        self.assertIn("Use profile standard,", make_prompt(entry))
+        with self.assertRaises(ValueError):
+            validate_run({**entry, "run_id": "r001-ablate-made-up", "variant": "ablate-made-up"})
+
     def test_wrong_pin_does_not_launch_and_failed_turn_leaves_no_report(self):
         repo, _ = self.make_checkout("wrong-pin", DRP_SOURCE, {"SKILL.md": "# skill", "config.json": "{}"})
         self.entry.update(

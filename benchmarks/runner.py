@@ -15,6 +15,10 @@ from time import monotonic
 from typing import BinaryIO
 
 VARIANTS = ("baseline", "berkopec", "light", "standard", "deep")
+ABLATION_COMPONENTS = (
+    "adversarial-search", "hypothesis-design", "source-provenance", "independent-writer",
+    "coverage-audit", "semantic-validation", "model-routing",
+)
 PIN_FIELDS = ("model", "provider", "harness", "network_policy", "prompt")
 BUDGET_COUNTS = ("max_tool_calls", "max_real_subagents", "max_total_tokens")
 MAX_TELEMETRY_BYTES = 256 * 1024
@@ -49,35 +53,67 @@ def validate_budget(budget: object) -> None:
             raise ValueError(f"{name} must be a nonnegative integer")
 
 
+def is_pin(pin: object) -> bool:
+    return (
+        isinstance(pin, dict)
+        and set(pin) == {"source", "revision"}
+        and isinstance(pin["source"], str)
+        and bool(pin["source"].strip())
+        and isinstance(pin["revision"], str)
+        and re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", pin["revision"]) is not None
+    )
+
+
 def validate_variants(variants: object) -> None:
     if not isinstance(variants, dict) or set(variants) != set(VARIANTS):
         raise ValueError("variants must include baseline, berkopec, light, standard and deep")
     if variants["baseline"] is not None:
         raise ValueError("baseline must have a null skill pin")
     for name in VARIANTS[1:]:
-        pin = variants[name]
-        if (
-            not isinstance(pin, dict)
-            or set(pin) != {"source", "revision"}
-            or not isinstance(pin["source"], str)
-            or not pin["source"].strip()
-            or not isinstance(pin["revision"], str)
-            or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", pin["revision"])
-        ):
+        if not is_pin(variants[name]):
             raise ValueError(f"{name} needs a source and a full commit revision")
     if variants["standard"] != variants["light"] or variants["deep"] != variants["light"]:
         raise ValueError("light, standard and deep must use the same skill pin")
 
 
+def validate_ablations(ablations: object, variants: object) -> dict[str, dict]:
+    """Return the skill pin for standard and each ablate-<component> variant."""
+    if not isinstance(variants, dict) or set(variants) != {"standard"} or not is_pin(variants["standard"]):
+        raise ValueError("an ablation manifest needs only a pinned standard variant")
+    if not isinstance(ablations, dict) or not ablations:
+        raise ValueError("ablations must name at least one component")
+    pins = {"standard": variants["standard"]}
+    for component, entry in sorted(ablations.items()):
+        if component not in ABLATION_COMPONENTS:
+            raise ValueError(f"unknown ablation component: {component}")
+        removes = entry.get("removes") if isinstance(entry, dict) else None
+        if (
+            not isinstance(removes, list) or not removes
+            or not all(isinstance(path, str) and path.strip() for path in removes)
+        ):
+            raise ValueError(f"{component} needs a nonempty removes list of paths")
+        pin = {name: entry[name] for name in ("source", "revision") if name in entry}
+        if set(entry) != {"source", "revision", "removes"} or not is_pin(pin):
+            raise ValueError(f"{component} needs a source, a full commit revision and removes")
+        if pin["source"] != variants["standard"]["source"]:
+            raise ValueError(f"{component} must use the standard variant's source")
+        pins[f"ablate-{component}"] = pin
+    return pins
+
+
 def build_plan(manifest: object) -> list[dict]:
-    fields = {*PIN_FIELDS, "budget", "repeats", "seed", "variants"}
+    fields = {*PIN_FIELDS, "budget", "repeats", "seed", "variants", "ablations"}
     if not isinstance(manifest, dict) or manifest.keys() - fields:
         raise ValueError("manifest must be an object containing only documented fields")
     for name in PIN_FIELDS:
         if not isinstance(manifest.get(name), str) or not manifest[name].strip():
             raise ValueError(f"{name} must be a nonempty string")
     validate_budget(manifest.get("budget"))
-    validate_variants(manifest.get("variants"))
+    if "ablations" in manifest:
+        pins = validate_ablations(manifest["ablations"], manifest.get("variants"))
+    else:
+        validate_variants(manifest.get("variants"))
+        pins = {name: manifest["variants"][name] for name in VARIANTS}
     repeats = manifest.get("repeats")
     if type(repeats) is not int or not 1 <= repeats <= 100:
         raise ValueError("repeats must be an integer from 1 to 100")
@@ -87,7 +123,7 @@ def build_plan(manifest: object) -> list[dict]:
 
     runs = []
     for repeat in range(1, repeats + 1):
-        order = list(VARIANTS)
+        order = list(pins)
         repeat_seed = None if seed is None else seed + repeat - 1
         if repeat_seed is not None:
             random.Random(repeat_seed).shuffle(order)
@@ -97,7 +133,7 @@ def build_plan(manifest: object) -> list[dict]:
                 "budget": manifest["budget"],
                 "run_id": f"r{repeat:03d}-{variant}",
                 "variant": variant,
-                "skill": manifest["variants"][variant],
+                "skill": pins[variant],
                 "repeat": repeat,
                 "seed": repeat_seed,
                 "order": len(runs) + 1,

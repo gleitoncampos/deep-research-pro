@@ -14,6 +14,22 @@ The example is for offline verification and contains a placeholder comparator re
 
 `repeats` sets the number of trials per variant. A supplied `seed` shuffles each repeat and gives all five variants within that repeat the same seed. The plan records the actual execution order. Omit the seed for canonical order and null per-run seeds. Use the same seed with the same Python version to reproduce the shuffled plan. The adapter should pass seeds to the harness when supported and record any limitation in the accompanying campaign record.
 
+## Ablation campaigns
+
+An ablation manifest compares the Standard profile with copies of Deep Research Pro that each lack one component. Set `variants` to a pinned `standard` only and add an `ablations` object:
+
+```json
+"ablations": {
+  "coverage-audit": {
+    "source": "https://github.com/gleitoncampos/deep-research-pro",
+    "revision": "<full commit of the ablation branch>",
+    "removes": ["references/coverage-audit.md"]
+  }
+}
+```
+
+Valid components are `adversarial-search`, `hypothesis-design`, `source-provenance`, `independent-writer`, `coverage-audit`, `semantic-validation` and `model-routing`. Each ablation uses the standard variant's source, a full commit with the component removed, and a nonempty `removes` list of the paths that commit deletes or edits. The plan runs `standard` and `ablate-<component>` in each repeat. The plan entry carries only the source and revision; `removes` stays in the manifest as the record to check with `git diff --name-only`. The Codex CLI adapter runs every ablation with the Standard profile.
+
 ## Run a campaign
 
 Provide a trusted adapter executable for an approved campaign. The command after `--` runs once per trial with one plan object on stdin. Use absolute paths for adapter scripts and inputs since each run starts in a fresh temporary working directory under the output directory. The runner invokes the command without a shell and inherits the caller's environment.
