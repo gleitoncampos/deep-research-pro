@@ -22,4 +22,4 @@ Use the [benchmark runner guide](benchmarks/README.md) to plan repeatable compar
 
 ## Release status
 
-Offline-tested candidate. Live research benchmarks and independent multiagent validation remain pending. A distribution license has yet to be selected. See [attribution](ATTRIBUTION.md) and the [validation record](docs/VALIDATION.md).
+Offline-tested candidate. Live research benchmarks and independent multiagent validation remain pending. Distributed under the [MIT License](LICENSE). See [attribution](ATTRIBUTION.md) and the [validation record](docs/VALIDATION.md).
