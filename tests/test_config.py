@@ -1,4 +1,4 @@
-import json, unittest
+import json, re, unittest
 from pathlib import Path
 from scripts.workflow import parse_options
 ROOT=Path(__file__).resolve().parents[1]
@@ -14,13 +14,11 @@ class ConfigTests(unittest.TestCase):
   c=json.loads((ROOT/'config.json').read_text()); names=set(c['providers'])|({p.stem for p in (ROOT/'providers').glob('*.md')}-{'capability-contract','generic-provider'})|{'openai','anthropic','exa','tavily','serpapi'}
   texts=[json.dumps(c['profiles'])]+[(ROOT/'profiles'/f'{p}.md').read_text() for p in ('light','standard','deep')]
   for text in texts:
-   low=text.lower()
-   for name in names:
-    with self.subTest(name=name):self.assertNotIn(name,low)
-   for token in ('$','usd','price','credit'):
-    with self.subTest(token=token):self.assertNotIn(token,low)
+   self.assertNotIn('$',text)
+   for word in sorted(names|{'usd','price','prices','pricing','credit','credits'}):
+    with self.subTest(word=word):self.assertIsNone(re.search(rf'\b{re.escape(word)}\b',text,re.I))
  def test_standard_documents_expansion_and_stopping(self):
-  s=(ROOT/'profiles'/'standard.md').read_text(); self.assertIn('Go past 20 sources only while a material claim stays unsupported or contested, or a coverage dimension stays empty; record each trigger.',s); self.assertIn('Stop by the gap-closure rules in methodology.',s)
+  s=(ROOT/'profiles'/'standard.md').read_text(); self.assertIn('Collect past the source goal only while a material claim stays neither supported nor qualified, or a coverage section stays pending; record each trigger.',s); self.assertIn('budget and correction rounds stay the hard caps.',s)
  def test_entrypoint(self):
   s=(ROOT/'SKILL.md').read_text(); self.assertTrue(s.startswith('---\nname: deep-research-pro\n')); self.assertTrue(all((ROOT/'profiles'/f'{p}.md').is_file() for p in ('light','standard','deep')))
  def test_parser_order(self):
