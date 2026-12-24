@@ -24,8 +24,9 @@ DRP_PATHS = ("SKILL.md", "config.json", "profiles", "references", "providers", "
 BERKOPEC_PATH = "skills/deep-research"
 INPUT_SUFFIXES = {".md", ".txt", ".csv", ".json"}
 EXEC_FLAGS = (
-    "--ask-for-approval", "never", "--no-daemon", "exec",
+    "--no-daemon", "exec",
     "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
+    "-c", 'approval_policy="never"',
     "--sandbox", "read-only", "--enable", "skip_host_skill_discovery",
     "--disable", "apps", "--disable", "plugins", "--disable", "hooks",
     "--disable", "skill_search", "--disable", "multi_agent",
