@@ -30,7 +30,9 @@ EXEC_FLAGS = (
     "--sandbox", "read-only", "--enable", "skip_host_skill_discovery",
     "--disable", "apps", "--disable", "plugins", "--disable", "hooks",
     "--disable", "skill_search", "--disable", "multi_agent",
-    "--disable", "multi_agent_v2", "-c", 'web_search="disabled"',
+    "--disable", "multi_agent_v2", "--disable", "browser_use",
+    "--disable", "browser_use_external", "--disable", "in_app_browser",
+    "--disable", "computer_use", "-c", 'web_search="disabled"',
     "-c", 'model_provider="openai"',
 )
 MAX_ENTRY_BYTES = 1024 * 1024

@@ -124,6 +124,9 @@ for event in [
                      "skip_host_skill_discovery", 'web_search="disabled"', 'approval_policy="never"',
                      "suppress_unstable_features_warning=true", self.entry["model"]):
             self.assertIn(flag, call["arguments"])
+        pairs = set(zip(call["arguments"], call["arguments"][1:]))
+        for feature in ("browser_use", "browser_use_external", "in_app_browser", "computer_use"):
+            self.assertIn(("--disable", feature), pairs)
         report, = self.reports.iterdir()
         self.assertEqual(report.name, "r001-baseline.md")
         self.assertEqual(report.read_text(encoding="utf-8"), "# Findings\nA test report.\n")
