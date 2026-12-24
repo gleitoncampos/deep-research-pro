@@ -25,6 +25,8 @@ class CodexAdapterTests(unittest.TestCase):
         self.reports = self.scratch / "reports"
         self.reports.mkdir()
         self.capture = self.scratch / "calls.jsonl"
+        self.codex_home = self.scratch / "codex-home"
+        self.codex_home.mkdir()
         self.fake = self.scratch / "fake-codex"
         self.fake.write_text(f"#!{sys.executable}\n" + r"""
 import json
@@ -73,7 +75,7 @@ for event in [
         }
 
     def execute(self, *options, fail=False):
-        overrides = {"DRP_TEST_CALLS": str(self.capture)}
+        overrides = {"DRP_TEST_CALLS": str(self.capture), "CODEX_HOME": str(self.codex_home)}
         if fail:
             overrides["DRP_TEST_FAILURE"] = "1"
         return subprocess.run(
@@ -172,6 +174,18 @@ for event in [
         self.assertNotEqual(self.execute().returncode, 0)
         self.assertFalse(self.capture.exists())
         self.assertEqual(report.read_text(encoding="utf-8"), "preserve")
+
+    def test_global_agents_instructions_fail_before_launch(self):
+        for name in ("AGENTS.md", "AGENTS.override.md"):
+            instructions = self.codex_home / name
+            instructions.write_text("Answer in another language.", encoding="utf-8")
+            for options in (("--check",), ()):
+                self.assertNotEqual(self.execute(*options).returncode, 0)
+            self.assertFalse(self.capture.exists())
+            self.assertEqual(list(self.reports.iterdir()), [])
+            instructions.unlink()
+        process = self.execute()
+        self.assertEqual(process.returncode, 0, process.stderr)
 
     def test_wrong_pin_does_not_launch_and_failed_turn_leaves_no_report(self):
         repo, _ = self.make_checkout("wrong-pin", DRP_SOURCE, {"SKILL.md": "# skill", "config.json": "{}"})
