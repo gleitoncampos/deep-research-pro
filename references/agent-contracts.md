@@ -2,7 +2,7 @@
 Only dispatch through a confirmed host agent tool. Coordinator owns scope, coverage, budgets, dispatch records and validation; does not independently collect research in Multiagent. Define an owner per section and a single thread/note path per researcher. Reserve all concurrent operation allowances centrally first. Give each agent the question, task ID, bounded section(s), inclusions/exclusions, approved tools, output path, maximum budget/unit, evidence standard and stop conditions. Return actual agent ID/status and note; report measured/unknown usage, not hypothetical completion.
 
 Roles:
-- Reconnaissance: propose vocabulary, source families, contested hypotheses and gaps; coordinator turns into disjoint assignments.
+- Reconnaissance: propose vocabulary, source families, and gaps; coordinator turns into disjoint assignments.
 - Researcher: collect primary/authoritative evidence for assigned thread; trace origins, include counterevidence, claim IDs, locators, dates, conflicts, costs, remaining gaps. Write `research_notes/<thread>.md` and structured evidence; do not synthesize beyond scope.
 - Adversarial investigator: deliberately test competing explanations/falsifiers, source conflicts and omitted evidence; Deep dedicated. Do not seek disagreement for its own sake.
 - Methodological critic: assess validity of design, causality and evidence strength; Deep dedicated, others when warranted.
