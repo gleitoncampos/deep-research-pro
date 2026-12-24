@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "harness": "codex-cli 0.178.0",
+  "network_policy": "closed-input",
+  "prompt": "# C02 v2 · AWS GPU workload placement\n\n**Reference date:** December 24, 2026 (UTC). **Region:** US East (N. Virginia), `us-east-1`.\n\nFor a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of December 24, 2026? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.\n\nUse the [documentation excerpts](evidence.md) and the [pricing excerpts](pricing.md) as the complete inputs. Separate orchestration features from EC2 instance and networking constraints. Give conditional recommendations for the batch inference and the training workloads and cite the source identifiers.\n\nOrganize the response under **Findings**, **Evidence and counterevidence**, and **Limits**. The supplied excerpts are enough to complete the assessment offline. The packet has no data on current GPU capacity, account quotas or measured performance.\n",
+  "budget": {
+    "timeout_seconds": 2400
+  },
+  "repeats": 3,
+  "seed": 20261224,
+  "variants": {
+    "baseline": null,
+    "berkopec": {
+      "source": "https://github.com/nateberkopec/agent-stuff",
+      "revision": "af3b0078cba693c0b45214e9f77b41ed9d639d7b"
+    },
+    "light": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    },
+    "standard": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    },
+    "deep": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    }
+  }
+}

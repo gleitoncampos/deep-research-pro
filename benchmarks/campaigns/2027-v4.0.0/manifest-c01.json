@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "harness": "codex-cli 0.178.0",
+  "network_policy": "closed-input",
+  "prompt": "# C01 v1 · AI productivity evidence for a team decision\n\n**Reference date:** December 23, 2026\n\nFor a team deciding whether to adopt generative AI tools, what does controlled evidence say about measured productivity and perceived productivity in knowledge work? Explain which findings transfer to the team's decision and where they might diverge.\n\nUse the [team profile](team.md) and the [study summaries](evidence.md) as the complete inputs. Describe each study's design, population, task and tool, and say which conclusions are causal. Distinguish self-reported or forecast gains from independently measured speed, output quality and completion. Cite the source identifiers.\n\nOrganize the response under **Findings**, **Evidence and counterevidence**, and **Limits**. The supplied evidence is enough to complete the assessment offline. Treat the team profile as fictional.\n",
+  "budget": {
+    "timeout_seconds": 2400
+  },
+  "repeats": 3,
+  "seed": 20261224,
+  "variants": {
+    "baseline": null,
+    "berkopec": {
+      "source": "https://github.com/nateberkopec/agent-stuff",
+      "revision": "af3b0078cba693c0b45214e9f77b41ed9d639d7b"
+    },
+    "light": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    },
+    "standard": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    },
+    "deep": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    }
+  }
+}
