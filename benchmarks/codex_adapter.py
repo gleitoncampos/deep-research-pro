@@ -220,6 +220,15 @@ def invoke_codex(codex: str, run: dict, work: Path) -> dict:
         return import_events(events)
 
 
+def check_codex_home() -> None:
+    # Codex loads $CODEX_HOME/AGENTS.md even with --ignore-user-config.
+    home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    if not home.is_absolute():
+        raise ValueError("CODEX_HOME must be an absolute path")
+    if any(os.path.lexists(home / name) for name in ("AGENTS.md", "AGENTS.override.md")):
+        raise ValueError("CODEX_HOME holds global AGENTS instructions; use a dedicated benchmark CODEX_HOME")
+
+
 def check_version(codex: str, timeout: float) -> None:
     version = subprocess.run(
         [codex, "--version"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -239,6 +248,7 @@ def run_entry(run: dict, args: argparse.Namespace) -> dict | None:
     executable = shutil.which(args.codex)
     if executable is None:
         raise ValueError("Codex executable was not found")
+    check_codex_home()
     codex = str(Path(executable).absolute())
     final = reports / (run["run_id"] + ".md")
     with report_lock(reports, preflight=args.check):

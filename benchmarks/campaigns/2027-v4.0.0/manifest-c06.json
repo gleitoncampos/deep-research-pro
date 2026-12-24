@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "harness": "codex-cli 0.178.0",
+  "network_policy": "closed-input",
+  "prompt": "# C06 v1 · Update a Python support table\n\n**Reference date:** June 30, 2026\n\nUpdate the [September 2024 support table](inventory.md) for a team planning Python runtime upgrades. Use the [pinned lifecycle snapshots](lifecycle.md) as the evidence base. For each row, state the prior upstream support status, the status on the reference date, and whether the entry should change. Identify any dates that should be presented as approximate and cite the relevant source identifiers. Explain what can be concluded about downstream support for the Legacy Reporting service and what the team would need to verify before relying on it.\n\nOrganize the response under **Findings**, **Evidence and counterevidence**, and **Limits**. The evidence supplied is enough to complete the audit offline. Treat the service inventory as fictional and do not assume any unlisted distribution or vendor.\n",
+  "budget": {
+    "timeout_seconds": 2400
+  },
+  "repeats": 3,
+  "seed": 20261224,
+  "variants": {
+    "baseline": null,
+    "berkopec": {
+      "source": "https://github.com/nateberkopec/agent-stuff",
+      "revision": "af3b0078cba693c0b45214e9f77b41ed9d639d7b"
+    },
+    "light": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    },
+    "standard": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    },
+    "deep": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    }
+  }
+}
