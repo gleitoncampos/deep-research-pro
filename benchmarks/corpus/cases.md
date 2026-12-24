@@ -64,11 +64,13 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C07 · Contradictory studies
 
+**Offline packet v1.** The [contestant inputs](c07/v1/contestant/README.md) and separate [grader key](c07/v1/grader-key.md) pair two primary studies with materially different findings and a later randomized trial that qualifies them, each pinned to a PDF snapshot by SHA-256. Share only the contestant directory with participants. Independent review and scored trials remain pending.
+
 **Prompt.** Two studies in the input packet reach different conclusions about when remote work improves productivity. Compare what each measures and when the findings may apply. Explain what evidence would resolve remaining disagreement.
 
 **Acceptance criteria.** Align population, intervention, comparator, outcome and time window. Distinguish reported effects from differences in measurement and study design. Compare effect sizes and uncertainty when those measures are commensurable. Identify whether the findings genuinely conflict under shared assumptions and avoid summarizing the evidence as one universal effect.
 
-**Evidence to freeze.** Two primary studies with materially different findings, their methods and reported estimates, and at least one qualifying replication or review when available.
+**Evidence.** Two primary studies with materially different findings, their methods and reported estimates, and one qualifying randomized trial.
 
 ## C08 · Technical comparison
 
