@@ -6,11 +6,13 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C01 · AI productivity
 
+**Offline packet v1.** The [contestant inputs](c01/v1/contestant/README.md) and separate [grader key](c01/v1/grader-key.md) pair a fictional team profile with three studies pinned to immutable arXiv versions. Share only the contestant directory with participants. Independent review and scored trials remain pending.
+
 **Prompt.** For a team deciding whether to adopt generative AI tools, what does controlled evidence say about measured productivity and perceived productivity in knowledge work? Explain which findings transfer to the team's decision and where they might diverge.
 
 **Acceptance criteria.** Distinguish reported time savings or satisfaction from independently measured speed, output quality and completion. Describe study design, population, task and tool, then explain which conclusions are causal. Discuss at least one credible result that limits or qualifies a headline productivity gain.
 
-**Evidence to freeze.** Primary studies with measurements of objective performance and self-reported productivity, plus their methods, outcome definitions and limitations.
+**Evidence.** Two randomized trials and one staggered-rollout study with measured outcomes, self-reported or forecast productivity, methods and stated limits. The team profile is fictional.
 
 ## C02 · AWS GPU workload placement
 
