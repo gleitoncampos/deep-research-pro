@@ -223,6 +223,8 @@ def invoke_codex(codex: str, run: dict, work: Path) -> dict:
 def check_codex_home() -> None:
     # Codex loads $CODEX_HOME/AGENTS.md even with --ignore-user-config.
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+    if not home.is_absolute():
+        raise ValueError("CODEX_HOME must be an absolute path")
     if any(os.path.lexists(home / name) for name in ("AGENTS.md", "AGENTS.override.md")):
         raise ValueError("CODEX_HOME holds global AGENTS instructions; use a dedicated benchmark CODEX_HOME")
 

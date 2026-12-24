@@ -23,7 +23,8 @@
         "min": null,
         "max": null,
         "n_measured": 0,
-        "n_null": 3
+        "n_null": 3,
+        "currency": null
       },
       "codex_thread_tokens": {
         "mean": 19611.3333,
@@ -55,7 +56,8 @@
         "min": null,
         "max": null,
         "n_measured": 0,
-        "n_null": 3
+        "n_null": 3,
+        "currency": null
       },
       "codex_thread_tokens": {
         "mean": 28588.3333,
@@ -87,7 +89,8 @@
         "min": null,
         "max": null,
         "n_measured": 0,
-        "n_null": 3
+        "n_null": 3,
+        "currency": null
       },
       "codex_thread_tokens": {
         "mean": 39085.6667,
@@ -119,7 +122,8 @@
         "min": null,
         "max": null,
         "n_measured": 0,
-        "n_null": 3
+        "n_null": 3,
+        "currency": null
       },
       "codex_thread_tokens": {
         "mean": 39143.0,
@@ -151,7 +155,8 @@
         "min": null,
         "max": null,
         "n_measured": 0,
-        "n_null": 3
+        "n_null": 3,
+        "currency": null
       },
       "codex_thread_tokens": {
         "mean": 35171.6667,

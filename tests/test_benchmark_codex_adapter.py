@@ -187,6 +187,12 @@ for event in [
         process = self.execute()
         self.assertEqual(process.returncode, 0, process.stderr)
 
+    def test_relative_codex_home_fails_before_launch(self):
+        self.codex_home = Path("relative-codex-home")
+        for options in (("--check",), ()):
+            self.assertNotEqual(self.execute(*options).returncode, 0)
+        self.assertFalse(self.capture.exists())
+
     def test_wrong_pin_does_not_launch_and_failed_turn_leaves_no_report(self):
         repo, _ = self.make_checkout("wrong-pin", DRP_SOURCE, {"SKILL.md": "# skill", "config.json": "{}"})
         self.entry.update(
