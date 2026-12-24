@@ -16,21 +16,25 @@ Each case uses the same prompt and inputs across baseline, Berkopec, Light, Stan
 
 ## C02 · AWS GPU workload placement
 
-**Evidence map v1.** The [grader-only evidence map](c02/v1/grader-evidence.md) pins official AWS references for matched qualitative checkpoints. Use December 19, 2026 as the reference date. The prompt below is shared across all five configurations. Regional rates, live capacity and independent grading remain pending.
+**Offline packet v2.** The [contestant inputs](c02/v2/contestant/README.md) and separate [grader key](c02/v2/grader-key.md) recapture every v1 AWS reference with sha256 and add dated us-east-1 list prices for the EKS cluster fee, the ECS orchestration fee and EC2 g5 On-Demand workers, captured on December 24, 2026. Share only the contestant directory with participants. For v2 runs, the prompt below reads "as of December 24, 2026". Live capacity, quotas and independent grading remain pending.
+
+**Evidence map v1.** The [grader-only evidence map](c02/v1/grader-evidence.md) pins official AWS references for matched qualitative checkpoints. Use December 19, 2026 as the reference date. The prompt below is shared across all five configurations. It remains unchanged as the historical map for v1 runs.
 
 **Prompt.** For a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of December 19, 2026? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.
 
 **Acceptance criteria.** Separate orchestration features from EC2 instance and networking constraints. Verify GPU scheduling requirements in both services, establish which scaling and multi-node capabilities depend on worker or workload configuration, and distinguish workload costs from service and operational costs. Give conditional recommendations for both workload types and cite limitations or counterexamples.
 
-**Evidence still needed.** A dated N. Virginia price and capacity supplement is required for conclusions that depend on numerical pricing or available GPU capacity.
+**Evidence.** Pinned AWS documentation for GPU scheduling, scaling, EFA, capacity reservations and cost guidance. Packet v2 adds N. Virginia list prices. Conclusions that depend on available GPU capacity, quotas or discounted rates still lack evidence.
 
 ## C03 · Low-cost LLM providers
+
+**Offline packet v1.** The [contestant inputs](c03/v1/contestant/README.md) and separate [grader key](c03/v1/grader-key.md) freeze first-party pricing pages from OpenAI, Google and Mistral, captured on December 24, 2026. Share only the contestant directory with participants. Independent review and scored trials remain pending.
 
 **Prompt.** Compare the three LLM API offerings listed in the case inputs for a text-classification job with one million input tokens and 200,000 output tokens per batch. Use the same as-of date and currency. Show the estimated list-price cost, availability constraints and factors that could change the recommendation.
 
 **Acceptance criteria.** Identify exact model IDs and pricing tier. Normalize input and output prices with explicit arithmetic. Distinguish standard prices from batch discounts, cached input and promotional pricing, and discuss the comparability of model quality and limits. Mark unavailable prices or measured quality as unknown.
 
-**Evidence to freeze.** Same-date first-party pricing, model and limits pages for three offerings, with supported regions, pricing units and assumptions.
+**Evidence.** Same-date first-party pricing pages for OpenAI `gpt-6-luna`, Gemini API `gemini-3.5-flash-lite` and Mistral `ministral-3b-2512`, with standard, batch and cache rates, pricing units and model lifecycle notes. The Mistral batch price is derived from its stated discount. Measured quality and rate limits are not included.
 
 ## C04 · Open-source advisory triage
 
