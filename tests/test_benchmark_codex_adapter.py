@@ -34,7 +34,7 @@ import sys
 
 arguments = sys.argv[1:]
 if arguments == ["--version"]:
-    print("codex-cli 0.172.0-alpha.2")
+    print("codex-cli 0.178.0")
     sys.exit(0)
 
 instruction = Path("skill/SKILL.md")
@@ -60,7 +60,7 @@ for event in [
         self.entry = {
             "model": "pinned-test-model",
             "provider": "openai",
-            "harness": "codex-cli 0.172.0-alpha.2",
+            "harness": "codex-cli 0.178.0",
             "network_policy": "closed-input",
             "prompt": "What does the supplied evidence establish?\nState its limits.",
             "budget": {"timeout_seconds": 5},

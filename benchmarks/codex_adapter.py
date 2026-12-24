@@ -17,7 +17,7 @@ from .codex_events import import_events
 from .runner import VARIANTS, read_json, validate_budget
 
 
-CODEX_VERSION = "codex-cli 0.172.0-alpha.2"
+CODEX_VERSION = "codex-cli 0.178.0"
 DRP_SOURCE = "https://github.com/gleitoncampos/deep-research-pro"
 BERKOPEC_SOURCE = "https://github.com/nateberkopec/agent-stuff"
 DRP_PATHS = ("SKILL.md", "config.json", "profiles", "references", "providers", "templates", "scripts")
