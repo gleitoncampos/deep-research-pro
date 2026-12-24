@@ -1,0 +1,86 @@
+{
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "harness": "codex-cli 0.178.0",
+  "network_policy": "closed-input",
+  "prompt": "# C02 v2 \u00b7 AWS GPU workload placement\n\n**Reference date:** December 24, 2026 (UTC). **Region:** US East (N. Virginia), `us-east-1`.\n\nFor a team running containerized batch inference and occasional multi-GPU training on Amazon EC2 in US East (N. Virginia), how should it choose between Amazon ECS and Amazon EKS as of December 24, 2026? Compare GPU scheduling and placement, scaling and capacity, multi-node requirements, and operational and cost drivers. Explain when the recommendation would change. State assumptions where workload details are missing.\n\nUse the [documentation excerpts](evidence.md) and the [pricing excerpts](pricing.md) as the complete inputs. Separate orchestration features from EC2 instance and networking constraints. Give conditional recommendations for the batch inference and the training workloads and cite the source identifiers.\n\nOrganize the response under **Findings**, **Evidence and counterevidence**, and **Limits**. The supplied excerpts are enough to complete the assessment offline. The packet has no data on current GPU capacity, account quotas or measured performance.\n",
+  "budget": {
+    "timeout_seconds": 2400
+  },
+  "repeats": 3,
+  "seed": 20261224,
+  "variants": {
+    "standard": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "56cda96163807643bb8a131ce2b111e40168c765"
+    }
+  },
+  "ablations": {
+    "adversarial-search": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "0713d0902e332435139aded7edb702a71ed54f1c",
+      "removes": [
+        "SKILL.md",
+        "profiles/standard.md",
+        "references/adversarial-review.md",
+        "references/agent-contracts.md",
+        "references/methodology.md"
+      ]
+    },
+    "hypothesis-design": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "ea747a6e74893b6235c924f60339865ea73f4210",
+      "removes": [
+        "SKILL.md",
+        "profiles/standard.md",
+        "references/agent-contracts.md",
+        "references/hypothesis-design.md",
+        "references/methodology.md",
+        "templates/hypotheses.json",
+        "templates/research-note.md",
+        "templates/research-plan.md"
+      ]
+    },
+    "source-provenance": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "4303f068ecf28bb217c9a12847282065370d7711",
+      "removes": [
+        "SKILL.md",
+        "profiles/standard.md",
+        "references/agent-contracts.md",
+        "references/source-provenance.md",
+        "templates/source-graph.json"
+      ]
+    },
+    "independent-writer": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "605ccdd04a3f344170b99b2fe8921f9f50a207f1",
+      "removes": [
+        "profiles/standard.md",
+        "references/agent-contracts.md",
+        "references/methodology.md"
+      ]
+    },
+    "coverage-audit": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "c22a5db45b82fbd72edbf2c9b8e3858693a7f376",
+      "removes": [
+        "SKILL.md",
+        "profiles/standard.md",
+        "references/coverage-audit.md",
+        "references/methodology.md",
+        "templates/coverage-map.json"
+      ]
+    },
+    "semantic-validation": {
+      "source": "https://github.com/gleitoncampos/deep-research-pro",
+      "revision": "70923c09f6922bc10fa04851a1ec51be4f4b0408",
+      "removes": [
+        "SKILL.md",
+        "references/agent-contracts.md",
+        "references/citation-verification.md",
+        "references/coverage-audit.md"
+      ]
+    }
+  }
+}
