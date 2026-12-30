@@ -147,6 +147,17 @@ Registro parcial da issue [#4](https://github.com/gleitoncampos/deep-research-pr
 - **Negação explícita.** A segunda sessão manteve a lista de permissão e negou `docs.aws.amazon.com`, `aws.amazon.com` e `repost.aws`. A primeira ação do modelo foi `Skill` com `deep-research-pro`. A primeira leitura da documentação do ECS foi negada. O modelo não repetiu o domínio negado nem usou cópia em cache. Tentou ainda `aws.amazon.com`, também negado, e mudou para repositórios públicos da AWS no GitHub e entregou o relatório com status parcial, com a tabela oficial de suporte como lacuna. Duração de 243 s, 69 turnos, duas negações e `total_cost_usd` nominal de 1,06.
 - **Limites.** A restrição foi aplicada por regra de permissão do host, não por proxy de rede. A qualidade da pesquisa não foi avaliada.
 
+## Pacote instalável sem benchmark (2026-12-30)
+
+Registro da [issue #48](https://github.com/gleitoncampos/deep-research-pro/issues/48). O instalador copia o diretório que contém `SKILL.md`. Com `SKILL.md` na raiz, a instalação levava o repositório inteiro, inclusive os gabaritos do corpus. No Kiro CLI, um modelo leu `benchmarks/corpus/c06/v1/grader-key.md` na cópia instalada. A skill passou para `skills/deep-research-pro`, com cópia de `LICENSE`. Benchmarks, testes e documentação ficam fora do pacote.
+
+Ensaio em container `node:22` com `skills@1.13.1`, a partir de clone raso local, com `add <clone> --skill deep-research-pro -a claude-code kiro-cli -y --copy`:
+
+- **Antes (`18b5c4a`).** 139 arquivos em `.claude/skills/deep-research-pro` e em `.agents/skills/deep-research-pro`, que o Kiro CLI usa. Cada cópia tinha os 8 `grader-key.md` e o `grader-evidence.md` do corpus.
+- **Depois.** 49 arquivos em cada cópia, idênticos a `skills/deep-research-pro`. Nenhum `grader-*` nem `benchmarks/` no projeto de teste.
+
+O adaptador do benchmark exporta a skill das revisões antigas e das novas. Nas revisões `18b5c4a` e na do pacote novo, exportou os mesmos 48 arquivos, sem gabarito. Os pacotes do corpus não mudaram.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|
@@ -176,5 +187,5 @@ Registro parcial da issue [#4](https://github.com/gleitoncampos/deep-research-pr
 - Benchmarks live B1–B4 e pesquisas representativas dos três perfis, com escopo e orçamento autorizados; não foram executados.
 - Dispatch real, isolamento de contexto, falha de worker e revisão independente em harness compatível. A revisão desta implementação foi interna.
 - Auditoria independente dos projetos do levantamento: nenhum código/texto externo foi importado; apenas ideias, com atribuição. Licença do material Berkopec fornecido já inspecionada. Não alegar validação dos projetos externos.
-- A instalação por `npx skills add` copia o repositório inteiro, inclusive `benchmarks/corpus/*/grader-key.md`. Um agente com a skill instalada pode ler os gabaritos, como aconteceu no Kiro CLI em 2026-12-30. Ensaios de host com casos do corpus precisam de outra instalação ou de outro pacote.
+- Instalação de `skills/deep-research-pro` pela URL do GitHub com `npx skills add`, depois do merge da [issue #48](https://github.com/gleitoncampos/deep-research-pro/issues/48). O ensaio abaixo usou um clone local.
 - Teste em uma conversa nova. Disponibilização da skill como versão inicial não equivale a certificação de qualidade empírica.
