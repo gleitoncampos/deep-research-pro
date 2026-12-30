@@ -12,7 +12,7 @@ Use your host's skill syntax or ask in natural language. For example, “Use Dee
 
 ## Installation
 
-Follow the [installation guide](docs/INSTALLATION.md) for CLI installation, manual loading and restricted-network fallback. See [SKILL.md](SKILL.md) and [config.json](config.json) for the workflow and defaults.
+Follow the [installation guide](docs/INSTALLATION.md) for CLI installation, manual loading and restricted-network fallback. See [SKILL.md](skills/deep-research-pro/SKILL.md) and [config.json](skills/deep-research-pro/config.json) for the workflow and defaults.
 
 Run the offline suite from the repository root with `python -m unittest discover -s tests -v`. The suite checks helpers and workflow contracts. See [contributing](CONTRIBUTING.md) for development guidance and [security](SECURITY.md) for vulnerability reporting.
 

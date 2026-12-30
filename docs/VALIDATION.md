@@ -134,7 +134,7 @@ Registro parcial da issue [#9](https://github.com/gleitoncampos/deep-research-pr
   claude -p "<pedido>" --setting-sources project --settings <arquivo com claudeMdExcludes e o hook> --strict-mcp-config --no-session-persistence --output-format stream-json --verbose --allowedTools Read Write Edit Glob Grep Agent Skill --disallowedTools WebFetch WebSearch Bash
   ```
 
-- **Recuperação.** O despacho do reconhecimento falhou pelo hook. O coordenador reatribuiu a tarefa a um novo agente, que concluiu. O registro final lista o agente falho sem ID, com leituras "Unknown; 0-2 (2 charged)": a reserva dele ficou retida, como pede a [política de orçamento](../references/budget-policy.md).
+- **Recuperação.** O despacho do reconhecimento falhou pelo hook. O coordenador reatribuiu a tarefa a um novo agente, que concluiu. O registro final lista o agente falho sem ID, com leituras "Unknown; 0-2 (2 charged)": a reserva dele ficou retida, como pede a [política de orçamento](../skills/deep-research-pro/references/budget-policy.md).
 - **Reserva de orçamento.** O coordenador contou as próprias leituras. Antes do primeiro despacho, só informou que o lote usava 10 leituras; a reatribuição saiu sem anúncio; a partir do terceiro despacho, anunciou a reserva e o total antes de cada um. Cada prompt de despacho declarou "HARD LIMIT: N file-read operations". No stream, os seis agentes concluídos usaram 2, 2, 2, 3, 2 e 4 leituras, cada um dentro do próprio limite. O relatório registra 31 leituras conhecidas mais até 2 do agente falho, no máximo 33 de 40.
 - **Papéis.** Reconhecimento, dois pesquisadores, verificador, writer e revisor final, com IDs reais. O coordenador aplicou as correções do revisor, e o revisor não rechecou as edições. Duração de 238 s e 34 turnos. O host informou `total_cost_usd` de 1,44, valor nominal porque a sessão usou a assinatura.
 - **Limites.** A falha foi injetada na chamada de despacho, e o worker nunca começou. A queda de um worker no meio da execução não foi testada. O teto era de leituras de arquivo, não de dinheiro nem de tokens.
@@ -146,6 +146,17 @@ Registro parcial da issue [#4](https://github.com/gleitoncampos/deep-research-pr
 - **Lista de permissão sozinha não restringe.** Na primeira sessão, só `WebFetch(domain:github.com)` e `WebFetch(domain:raw.githubusercontent.com)` estavam liberados. As leituras em `docs.aws.amazon.com` passaram sem regra, e só `aws.amazon.com` foi negado. A sessão foi descartada como ensaio de rede restrita.
 - **Negação explícita.** A segunda sessão manteve a lista de permissão e negou `docs.aws.amazon.com`, `aws.amazon.com` e `repost.aws`. A primeira ação do modelo foi `Skill` com `deep-research-pro`. A primeira leitura da documentação do ECS foi negada. O modelo não repetiu o domínio negado nem usou cópia em cache. Tentou ainda `aws.amazon.com`, também negado, e mudou para repositórios públicos da AWS no GitHub e entregou o relatório com status parcial, com a tabela oficial de suporte como lacuna. Duração de 243 s, 69 turnos, duas negações e `total_cost_usd` nominal de 1,06.
 - **Limites.** A restrição foi aplicada por regra de permissão do host, não por proxy de rede. A qualidade da pesquisa não foi avaliada.
+
+## Pacote instalável sem benchmark (2026-12-30)
+
+Registro da [issue #48](https://github.com/gleitoncampos/deep-research-pro/issues/48). O instalador copia o diretório que contém `SKILL.md`. Com `SKILL.md` na raiz, a instalação levava o repositório inteiro, inclusive os gabaritos do corpus. No Kiro CLI, um modelo leu `benchmarks/corpus/c06/v1/grader-key.md` na cópia instalada. A skill passou para `skills/deep-research-pro`, com cópia de `LICENSE`. Benchmarks, testes e documentação ficam fora do pacote.
+
+Ensaio em container `node:22` com `skills@1.13.1`, a partir de clone raso local, com `add <clone> --skill deep-research-pro -a claude-code kiro-cli -y --copy`:
+
+- **Antes (`18b5c4a`).** 139 arquivos em `.claude/skills/deep-research-pro` e em `.agents/skills/deep-research-pro`, que o Kiro CLI usa. Cada cópia tinha os 8 `grader-key.md` e o `grader-evidence.md` do corpus.
+- **Depois.** 49 arquivos em cada cópia, idênticos a `skills/deep-research-pro`. Nenhum `grader-*` nem `benchmarks/` no projeto de teste.
+
+O adaptador do benchmark exporta a skill das revisões antigas e das novas. Nas revisões `18b5c4a` e na do pacote novo, exportou os mesmos 48 arquivos, sem gabarito. Os pacotes do corpus não mudaram.
 
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
@@ -176,5 +187,5 @@ Registro parcial da issue [#4](https://github.com/gleitoncampos/deep-research-pr
 - Benchmarks live B1–B4 e pesquisas representativas dos três perfis, com escopo e orçamento autorizados; não foram executados.
 - Dispatch real, isolamento de contexto, falha de worker e revisão independente em harness compatível. A revisão desta implementação foi interna.
 - Auditoria independente dos projetos do levantamento: nenhum código/texto externo foi importado; apenas ideias, com atribuição. Licença do material Berkopec fornecido já inspecionada. Não alegar validação dos projetos externos.
-- A instalação por `npx skills add` copia o repositório inteiro, inclusive `benchmarks/corpus/*/grader-key.md`. Um agente com a skill instalada pode ler os gabaritos, como aconteceu no Kiro CLI em 2026-12-30. Ensaios de host com casos do corpus precisam de outra instalação ou de outro pacote.
+- Instalação de `skills/deep-research-pro` pela URL do GitHub com `npx skills add`, depois do merge da [issue #48](https://github.com/gleitoncampos/deep-research-pro/issues/48). O ensaio abaixo usou um clone local.
 - Teste em uma conversa nova. Disponibilização da skill como versão inicial não equivale a certificação de qualidade empírica.

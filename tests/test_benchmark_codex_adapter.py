@@ -46,6 +46,7 @@ with Path(os.environ["DRP_TEST_CALLS"]).open("a", encoding="utf-8") as log:
         "prompt": sys.stdin.read(),
         "input": Path("inputs/prompt-data.md").read_text(encoding="utf-8"),
         "skill": instruction.read_text(encoding="utf-8") if instruction.is_file() else None,
+        "skill_files": sorted(p.relative_to("skill").as_posix() for p in Path("skill").rglob("*") if p.is_file()),
     }) + "\n")
 last_message = Path(arguments[arguments.index("--output-last-message") + 1])
 last_message.write_text("# Findings\nA test report.\n", encoding="utf-8")
@@ -139,25 +140,34 @@ for event in [
         self.assertIsNone(result.get("actual_runtime"))
 
     def test_native_deep_and_comparator_use_pinned_manual_skill(self):
-        for variant, source, option, paths in (
+        for index, (variant, source, option, paths) in enumerate((
             ("deep", DRP_SOURCE, "--drp-repo", {
                 "SKILL.md": "# DRP skill", "config.json": "{}", "profiles/deep.md": "Profile",
                 "benchmarks/private.md": "Excluded",
+            }),
+            ("deep", DRP_SOURCE, "--drp-repo", {
+                "skills/deep-research-pro/SKILL.md": "# DRP packaged skill",
+                "skills/deep-research-pro/config.json": "{}",
+                "skills/deep-research-pro/profiles/deep.md": "Profile",
+                "benchmarks/corpus/c01/v1/grader-key.md": "Excluded",
             }),
             ("berkopec", BERKOPEC_SOURCE, "--berkopec-repo", {
                 "skills/deep-research/SKILL.md": "# Original comparator",
                 "skills/deep-research/references/guide.md": "Comparator reference",
             }),
-        ):
-            with self.subTest(variant=variant):
-                repo, revision = self.make_checkout(variant, source, paths)
+        )):
+            with self.subTest(variant=variant, index=index):
+                repo, revision = self.make_checkout(f"{variant}-{index}", source, paths)
                 self.entry.update(
-                    variant=variant, run_id=f"r001-{variant}", skill={"source": source, "revision": revision},
+                    variant=variant, repeat=index + 1, run_id=f"r{index + 1:03d}-{variant}",
+                    skill={"source": source, "revision": revision},
                 )
                 process = self.execute(option, str(repo))
                 self.assertEqual(process.returncode, 0, process.stderr)
                 call = self.calls()[-1]
                 self.assertTrue(call["skill"].startswith("#"))
+                self.assertIn("SKILL.md", call["skill_files"])
+                self.assertFalse(any(name.startswith(("benchmarks/", "skills/")) for name in call["skill_files"]))
                 self.assertIn("skill/SKILL.md", call["prompt"])
                 self.assertIn(self.entry["prompt"], call["prompt"])
                 if variant == "deep":

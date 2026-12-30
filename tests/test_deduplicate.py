@@ -1,4 +1,5 @@
 import unittest
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.deduplicate import canonicalize_url,deduplicate_urls
 class DedupTests(unittest.TestCase):
  def test_tracking(self): self.assertEqual(canonicalize_url('HTTPS://Example.COM:443/a?utm_source=x&id=2#z'),'https://example.com/a?id=2')

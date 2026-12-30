@@ -1,4 +1,5 @@
 import unittest,copy
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.incremental import build_update_state,validate_update
 class IncrementalTests(unittest.TestCase):
  def setUp(self):

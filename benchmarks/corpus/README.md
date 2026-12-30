@@ -55,7 +55,7 @@ For each criterion assign 0, 0.25, 0.5, 0.75 or 1. Use 0.25 and 0.75 when eviden
 | Uncertainty calibration | 10 | Conclusions convey confidence unsupported by the evidence | Major caveats are present but inconsistently reflected in conclusions | Evidence limits, conflicting findings and conditional conclusions are clearly applied to the claims they affect |
 | Reproducibility | 5 | Essential source or method details are missing | A reader can reconstruct the main checks with some gaps | A reader can repeat major checks using the cited versions, locators and methods |
 
-Evaluate claims structurally, textually and semantically using the [citation verification protocol](../../references/citation-verification.md). Record text-match status separately from whether the passage establishes the claim. For source concentration, group material sources by original study, dataset or authority and record which claim IDs depend on each group.
+Evaluate claims structurally, textually and semantically using the [citation verification protocol](../../skills/deep-research-pro/references/citation-verification.md). Record text-match status separately from whether the passage establishes the claim. For source concentration, group material sources by original study, dataset or authority and record which claim IDs depend on each group.
 
 Record a critical failure when there is confirmed evidence of any of the following.
 
