@@ -23,12 +23,12 @@ An ablation manifest compares the Standard profile with copies of Deep Research 
   "coverage-audit": {
     "source": "https://github.com/gleitoncampos/deep-research-pro",
     "revision": "<full commit of the ablation branch>",
-    "removes": ["references/coverage-audit.md"]
+    "removes": ["skills/deep-research-pro/references/coverage-audit.md"]
   }
 }
 ```
 
-Valid components are `adversarial-search`, `hypothesis-design`, `source-provenance`, `independent-writer`, `coverage-audit`, `semantic-validation` and `model-routing`. Each ablation uses the standard variant's source, a full commit with the component removed that differs from the standard and every other ablation commit, and a nonempty `removes` list of the unique repository-relative paths that commit deletes or edits. The plan runs `standard` and `ablate-<component>` in each repeat. The plan entry carries only the source and revision; `removes` stays in the manifest as the record to check with `git diff --name-only`. The Codex CLI adapter runs every ablation with the Standard profile.
+Valid components are `adversarial-search`, `hypothesis-design`, `source-provenance`, `independent-writer`, `coverage-audit`, `semantic-validation` and `model-routing`. Each ablation uses the standard variant's source, a full commit with the component removed that differs from the standard and every other ablation commit, and a nonempty `removes` list of the unique repository-relative paths that commit deletes or edits. Revisions after [#48](https://github.com/gleitoncampos/deep-research-pro/issues/48) keep the skill under `skills/deep-research-pro/`; older manifests list paths from the repository root. The plan runs `standard` and `ablate-<component>` in each repeat. The plan entry carries only the source and revision; `removes` stays in the manifest as the record to check with `git diff --name-only`. The Codex CLI adapter runs every ablation with the Standard profile.
 
 ## Run a campaign
 
