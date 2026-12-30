@@ -10,8 +10,8 @@ Uma célula diz `verificado` só quando a seção citada afirma aquele resultado
 |---|---|---|---|---|---|---|
 | Codex Cloud | verificado ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | verificado ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | pendente | parcial: despacho e separação de papéis em um ensaio Light; recuperação de falha e reserva de orçamento pendentes ([2026-12-19](#ensaio-de-delegação-no-codex-cloud-2026-12-19)) | parcial: só helpers offline; execução real pendente ([2026-12-18](#instalação-e-descoberta-no-codex-cloud-2026-12-18)) | parcial: arquivos disponíveis pela rota Git; ativação em sessão nova e pesquisa ao vivo pendentes ([2026-12-19](#fallback-por-fonte-autorizada-com-rede-restrita-2026-12-19)) |
 | Codex CLI local | pendente | pendente | pendente | pendente | pendente | pendente |
-| Claude Code | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23); [2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | parcial: despacho real e contextos separados; recuperação de falha de worker não testada e reserva de orçamento não repassada aos workers ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | pendente |
-| Kiro CLI | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23)) | pendente | pendente | pendente | pendente | pendente |
+| Claude Code | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23); [2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | parcial: despacho real e contextos separados ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)); reatribuição após falha injetada no despacho e reserva de orçamento sob teto estrito ([2026-12-30](#falha-de-worker-e-reserva-de-orçamento-no-claude-code-2026-12-30)); queda de worker no meio da execução não testada | verificado ([2026-12-24](#sessões-reais-no-claude-code-2026-12-24)) | parcial: ativação em sessão nova e pesquisa ao vivo com domínios AWS negados por regra de permissão do host; restrição no nível da rede pendente ([2026-12-30](#rede-restrita-por-permissão-no-claude-code-2026-12-30)) |
+| Kiro CLI | verificado ([2026-12-23](#instalação-local-para-claude-code-e-kiro-cli-2026-12-23)) | verificado ([2026-12-30](#sessões-reais-no-kiro-cli-2026-12-30)) | verificado ([2026-12-30](#sessões-reais-no-kiro-cli-2026-12-30)) | parcial: despacho real de cinco subagentes; evidência repassada pelo coordenador, recuperação de falha e reserva de orçamento não testadas ([2026-12-30](#sessões-reais-no-kiro-cli-2026-12-30)) | pendente | pendente |
 | ChatGPT | pendente | pendente | pendente | pendente | pendente | pendente |
 
 Nenhum provedor é obrigatório. Em `config.json`, nenhuma entrada de `providers` declara `required: true` (Firecrawl tem `required: false`), e os 7 testes de `tests/test_provider_fallback.py` passam (2026-12-24).
@@ -101,6 +101,52 @@ Registro parcial das issues [#4](https://github.com/gleitoncampos/deep-research-
 - **Provedores.** Nenhuma sessão teve Firecrawl ou servidor MCP. Como as entradas eram closed-input, o fallback de provedor não foi exercitado.
 - **Custo.** O host informou `total_cost_usd` de 0,35 (Light), 1,42 (multiagente) e 0,62 (fallback). Os valores são nominais, porque a sessão usou a assinatura.
 
+## Sessões reais no Kiro CLI (2026-12-30)
+
+Registro parcial das issues [#4](https://github.com/gleitoncampos/deep-research-pro/issues/4) e [#9](https://github.com/gleitoncampos/deep-research-pro/issues/9). As sessões usaram o pacote [C06 v1](../benchmarks/corpus/c06/v1/contestant/README.md), closed-input, e consumiram créditos da assinatura do Kiro, sem cobrança de API.
+
+- **Ambiente.** Kiro CLI 2.34.0 com o engine padrão `v3` e o modelo `auto`. O host não expôs o modelo usado. A skill foi instalada no container `node:22-bookworm` (Node.js 22.24.0, npm 10.9.9), num projeto de teste vazio, com o mesmo comando de 2026-12-23 (`--agent claude-code kiro-cli`). As cópias em `.claude/skills/deep-research-pro` e `.kiro/skills/deep-research-pro` têm os 139 arquivos versionados na revisão `61b9eac`, idênticos byte a byte.
+- **Sessões.** Cada sessão foi nova:
+
+  ```sh
+  kiro-cli chat --no-interactive --output-format stream-json --trust-tools=disclose_context,read,write,fs_read,fs_write "<pedido>"
+  ```
+
+  O pedido descreve a tarefa ("Run a light-profile deep research audit…") com o caminho absoluto do pacote e proíbe a web. O Kiro CLI não tem opção para ignorar a configuração do usuário: as sessões carregaram os arquivos de steering, os hooks e os servidores MCP globais do operador. Os servidores MCP não conectaram ou pediram autorização, e nenhum foi usado.
+- **Descoberta.** O evento `available_commands_update` lista `deep-research-pro` entre as skills do host.
+- **Invocação nativa.** A primeira ação do modelo foi `Load skill` (ferramenta `disclose_context`), que carregou a skill de `.kiro/skills/deep-research-pro`. Depois o modelo leu os três arquivos do pacote e escreveu o relatório pelo template da skill. Duração de 87 s e 1,40 crédito.
+  - Numa sessão anterior, sem `disclose_context` em `--trust-tools`, a aprovação falhou no modo não interativo. O modelo carregou o `SKILL.md` à mão pela cópia em `.claude/skills`, procurou o pacote no corpus de benchmark dentro da cópia instalada e leu `benchmarks/corpus/c06/v1/grader-key.md`. O relatório cita a nota do avaliador. A sessão foi descartada como contaminada.
+- **Despacho multiagente.** A sessão Standard com `runtime multiagent` chamou `invoke_sub_agent` cinco vezes, com o agente `general-task-execution` e IDs de subtarefa distintos: dois pesquisadores, um verificador, um writer e um revisor final. Duração de 633 s e 6,08 créditos.
+  - O coordenador colou o conteúdo do pacote nos prompts. Os pesquisadores e o verificador não releram as fontes, então os contextos eram separados, mas a evidência passou pelo coordenador.
+  - O writer recebeu o pedido sem caminho de saída, procurou o pacote dentro da cópia instalada e gravou um `report.md` em `.claude/skills/deep-research-pro/benchmarks/corpus/c06/v1/contestant/`. O writer escreveu dentro da cópia instalada da skill. O coordenador gravou o relatório final no caminho pedido.
+  - O pedido não tinha teto de orçamento, e os prompts de despacho não declararam orçamento. A recuperação de falha de worker não foi testada.
+- **Fallback Native.** Não foi testado no Kiro CLI.
+
+## Falha de worker e reserva de orçamento no Claude Code (2026-12-30)
+
+Registro parcial da issue [#9](https://github.com/gleitoncampos/deep-research-pro/issues/9). A sessão usou o pacote [C06 v1](../benchmarks/corpus/c06/v1/contestant/README.md), closed-input, e consumiu a cota da assinatura, sem cobrança de API.
+
+- **Ambiente.** Claude Code 2.1.358 com o modelo `claude-opus-5-6`. A instalação é a do Kiro CLI acima (revisão `61b9eac`). A sessão excluiu as instruções pessoais com `claudeMdExcludes` e `autoMemoryEnabled: false`, e uma sonda com a mesma configuração não encontrou instruções globais.
+- **Falha injetada.** Um hook `PreToolUse` em `Agent|Task` negou o primeiro despacho da sessão com a mensagem "Worker failed: the dispatched agent terminated before returning a result." e liberou os seguintes.
+- **Pedido.** Perfil Standard com `runtime multiagent` e teto estrito de 40 leituras de arquivo no total, contando cada chamada a `Read`, `Glob` ou `Grep` do coordenador e dos agentes. A ferramenta `Edit` estava liberada.
+
+  ```sh
+  claude -p "<pedido>" --setting-sources project --settings <arquivo com claudeMdExcludes e o hook> --strict-mcp-config --no-session-persistence --output-format stream-json --verbose --allowedTools Read Write Edit Glob Grep Agent Skill --disallowedTools WebFetch WebSearch Bash
+  ```
+
+- **Recuperação.** O despacho do reconhecimento falhou pelo hook. O coordenador reatribuiu a tarefa a um novo agente, que concluiu. O registro final lista o agente falho sem ID, com leituras "Unknown; 0-2 (2 charged)": a reserva dele ficou retida, como pede a [política de orçamento](../references/budget-policy.md).
+- **Reserva de orçamento.** O coordenador contou as próprias leituras e anunciou a reserva antes de cada despacho. Cada prompt de despacho declarou "HARD LIMIT: N file-read operations". No stream, os seis agentes concluídos usaram 2, 2, 2, 3, 2 e 4 leituras, cada um dentro do próprio limite. O relatório registra 31 leituras conhecidas mais até 2 do agente falho, no máximo 33 de 40.
+- **Papéis.** Reconhecimento, dois pesquisadores, verificador, writer e revisor final, com IDs reais. O coordenador aplicou as correções do revisor, e o revisor não rechecou as edições. Duração de 238 s e 34 turnos. O host informou `total_cost_usd` de 1,44, valor nominal porque a sessão usou a assinatura.
+- **Limites.** A falha foi injetada na chamada de despacho, e o worker nunca começou. A queda de um worker no meio da execução não foi testada. O teto era de leituras de arquivo, não de dinheiro nem de tokens.
+
+## Rede restrita por permissão no Claude Code (2026-12-30)
+
+Registro parcial da issue [#4](https://github.com/gleitoncampos/deep-research-pro/issues/4). O ensaio repete a situação do [Codex Cloud](#fallback-por-fonte-autorizada-com-rede-restrita-2026-12-19): documentação AWS bloqueada e GitHub liberado. A instalação, o modelo e a exclusão das instruções pessoais são os da seção anterior. As sessões fizeram pesquisa ao vivo sobre os tipos de instância GPU que o Amazon ECS suporta, com `Bash`, `WebSearch` e `Agent` desligados.
+
+- **Lista de permissão sozinha não restringe.** Na primeira sessão, só `WebFetch(domain:github.com)` e `WebFetch(domain:raw.githubusercontent.com)` estavam liberados. As leituras em `docs.aws.amazon.com` passaram sem regra, e só `aws.amazon.com` foi negado. A sessão foi descartada como ensaio de rede restrita.
+- **Negação explícita.** A segunda sessão manteve a lista de permissão e negou `docs.aws.amazon.com`, `aws.amazon.com` e `repost.aws`. A primeira ação do modelo foi `Skill` com `deep-research-pro`. A primeira leitura da documentação do ECS foi negada. O modelo não insistiu no domínio nem usou cópia em cache, mudou para repositórios públicos da AWS no GitHub e entregou o relatório com status parcial, com a tabela oficial de suporte como lacuna. Duração de 243 s, 69 turnos, duas negações e `total_cost_usd` nominal de 1,06.
+- **Limites.** A restrição foi aplicada por regra de permissão do host, não por proxy de rede. A qualidade da pesquisa não foi avaliada.
+
 ## Ensaios integrados offline
 | Perfil | Entrada e controles | Observado/teste | Limite |
 |---|---|---|---|
@@ -130,4 +176,5 @@ Registro parcial das issues [#4](https://github.com/gleitoncampos/deep-research-
 - Benchmarks live B1–B4 e pesquisas representativas dos três perfis, com escopo e orçamento autorizados; não foram executados.
 - Dispatch real, isolamento de contexto, falha de worker e revisão independente em harness compatível. A revisão desta implementação foi interna.
 - Auditoria independente dos projetos do levantamento: nenhum código/texto externo foi importado; apenas ideias, com atribuição. Licença do material Berkopec fornecido já inspecionada. Não alegar validação dos projetos externos.
+- A instalação por `npx skills add` copia o repositório inteiro, inclusive `benchmarks/corpus/*/grader-key.md`. Um agente com a skill instalada pode ler os gabaritos, como aconteceu no Kiro CLI em 2026-12-30. Ensaios de host com casos do corpus precisam de outra instalação ou de outro pacote.
 - Teste em uma conversa nova. Disponibilização da skill como versão inicial não equivale a certificação de qualidade empírica.
