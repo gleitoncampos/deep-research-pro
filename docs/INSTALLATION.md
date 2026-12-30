@@ -12,6 +12,8 @@ npx skills add https://github.com/gleitoncampos/deep-research-pro
 
 Review the target host and install location when prompted. For reproducible validation, record the installer and host versions and the exact revision installed. Use a pinned checkout for the copy method when you need to select a specific revision.
 
+Kiro CLI reads skills only from `.kiro/skills` (workspace) and `~/.kiro/skills` (user). `npx skills` 1.13.1 installs the Kiro CLI copy in `.agents/skills`, which Kiro CLI 2.34.0 does not list. For Kiro CLI, copy `skills/deep-research-pro` to one of its directories.
+
 Check these stages independently:
 
 1. **Installation.** Verify the target directory contains `SKILL.md`, `config.json` and the referenced files.
