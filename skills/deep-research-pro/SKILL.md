@@ -1,6 +1,6 @@
 ---
 name: deep-research-pro
-description: Conduct traceable, adversarial, budget-aware research, including comparisons, scientific appraisal, fact-checking, report audits and incremental updates. Use for research requiring verified evidence, calibrated conclusions and real delegation where available; not for routine lookups unless explicitly requested. Also use for Portuguese (pt-BR) requests such as "faz uma análise adversarial", "pesquisa a fundo com várias fontes", "pesquisa aprofundada", "compara com evidências", "checa se isso é verdade", "verifica as fontes", "audita este relatório", "revisão sistemática" or "atualiza a pesquisa".
+description: Conduct traceable, adversarial, budget-aware research, including comparisons, scientific appraisal, fact-checking, report audits and incremental updates. Use for research requiring verified evidence, calibrated conclusions and real delegation where available; not for routine lookups unless explicitly requested. Also use for Portuguese (pt-BR) requests such as "pesquisa a fundo com várias fontes", "pesquisa aprofundada", "compara com evidências", "checa se isso é verdade", "verifica as fontes", "audita este relatório", "revisão sistemática" or "atualiza a pesquisa".
 version: 4.0.0
 ---
 # Deep Research Pro
