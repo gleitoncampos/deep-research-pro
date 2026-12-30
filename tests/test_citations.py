@@ -1,4 +1,5 @@
 import unittest
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.verify_citations import verify_excerpt
 from scripts.validate_report import validate_report
 from test_validate_report import evidence,coverage,REPORT

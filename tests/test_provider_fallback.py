@@ -1,4 +1,5 @@
 import unittest
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.workflow import plan_runtime,approval_gate,provider_plan
 class ProviderTests(unittest.TestCase):
  def test_approval(self):

@@ -31,7 +31,7 @@ Quality is the mean blind score out of 100, with the min–max range. Tokens are
 
 | File | Change | Why |
 | --- | --- | --- |
-| `profiles/standard.md` | Collect past the source goal only while a material claim stays neither supported nor qualified, or a coverage section stays pending; record each trigger. Stop by the gap-closure rules in [methodology](../references/methodology.md); budget and correction rounds stay the hard caps. | The pilot Standard run checked 58 documents against a 10–20 goal with no recorded reason (#18). The trigger ties any expansion to the same states that methodology and the coverage audit use to stop. |
+| `profiles/standard.md` | Collect past the source goal only while a material claim stays neither supported nor qualified, or a coverage section stays pending; record each trigger. Stop by the gap-closure rules in [methodology](../skills/deep-research-pro/references/methodology.md); budget and correction rounds stay the hard caps. | The pilot Standard run checked 58 documents against a 10–20 goal with no recorded reason (#18). The trigger ties any expansion to the same states that methodology and the coverage audit use to stop. |
 | `profiles/light.md` | "optional Firecrawl cap in config" became "optional provider caps live in provider config". | Profiles stay provider-neutral; provider caps stay in `config.json["providers"]`. |
 | `tests/test_config.py` | `test_profiles_hold_no_provider_specific_cost` and `test_standard_documents_expansion_and_stopping`. | Guard both changes. The numeric profile values keep their existing assertions. |
 

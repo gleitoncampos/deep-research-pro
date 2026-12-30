@@ -1,4 +1,5 @@
 import unittest,copy
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.validate_claims import validate_claims
 from scripts.source_graph import validate_source_graph,independent_groups
 E=[{'id':'E1','kind':'evidence','source_id':'S1','source_group':'G1'},{'id':'E2','kind':'conflict','source_id':'S2','source_group':'G2'}]

@@ -1,6 +1,7 @@
 """Offline integration and artifact contracts; no live search or agent dispatch."""
 import copy, json, re, unittest
 from pathlib import Path
+import skill_path
 from scripts.workflow import config, parse_options, approval_gate, plan_runtime, provider_plan
 from scripts.budget_tracker import BudgetTracker, UsageLedger
 from scripts.validate_report import validate_report
@@ -10,22 +11,34 @@ from scripts.incremental import build_update_state, validate_update
 from test_claims import claim
 from test_validate_report import evidence, coverage, REPORT
 ROOT=Path(__file__).resolve().parents[1]
+SKILL=skill_path.SKILL
 
 class IntegrationTests(unittest.TestCase):
  def test_declared_paths_exist(self):
-  for path in [ROOT/'SKILL.md', ROOT/'README.md']:
+  for path,base in [(SKILL/'SKILL.md',SKILL),(ROOT/'README.md',ROOT)]:
    for link in re.findall(r'\]\(([^)]+)\)',path.read_text()):
     if '://' in link or link.startswith('#'): continue
     with self.subTest(path=path.name,link=link):
      dest=(path.parent/link.split('#',1)[0]).resolve()
-     self.assertTrue(dest.is_relative_to(ROOT)); self.assertTrue(dest.is_file(),str(dest))
+     self.assertTrue(dest.is_relative_to(base)); self.assertTrue(dest.is_file(),str(dest))
+ def test_installable_package_is_self_contained(self):
+  # Installers copy the directory holding SKILL.md; a root SKILL.md would ship benchmarks and grader keys (#48).
+  self.assertEqual(sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('SKILL.md') if '.git' not in p.parts),['skills/deep-research-pro/SKILL.md'])
+  files=[p for p in SKILL.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+  self.assertEqual([p.name for p in files if p.name.startswith('grader-') or 'benchmarks' in p.parts or 'tests' in p.parts],[])
+  self.assertEqual((SKILL/'LICENSE').read_bytes(),(ROOT/'LICENSE').read_bytes())
+  for path in SKILL.rglob('*.md'):
+   for link in re.findall(r'\]\(([^)\s]+)\)',path.read_text()):
+    if '://' in link or link.startswith('#'): continue
+    with self.subTest(path=str(path.relative_to(SKILL)),link=link):
+     self.assertTrue((path.parent/link.split('#',1)[0]).resolve().is_relative_to(SKILL))
  def test_templates_parse(self):
   lists={'claims','coverage-map','evidence','hypotheses','screening-log','search-log'}
   objects={'cost-ledger','research-state','source-graph'}
-  self.assertEqual({p.stem for p in (ROOT/'templates').glob('*.json')},lists|objects)
-  for p in (ROOT/'templates').glob('*.json'):
+  self.assertEqual({p.stem for p in (SKILL/'templates').glob('*.json')},lists|objects)
+  for p in (SKILL/'templates').glob('*.json'):
    x=json.loads(p.read_text()); self.assertIsInstance(x,list if p.stem in lists else dict)
-  state=json.loads((ROOT/'templates/research-state.json').read_text()); self.assertEqual(state['schema_version'],'4.0.0')
+  state=json.loads((SKILL/'templates/research-state.json').read_text()); self.assertEqual(state['schema_version'],'4.0.0')
  def test_rubric(self):
   r=json.loads((ROOT/'benchmarks/corpus/rubric.json').read_text()); self.assertEqual(list(r['weights'].values()),[25,20,15,15,10,10,5]); self.assertEqual(sum(r['weights'].values()),100); self.assertEqual(len(r['critical_failures']),4); self.assertEqual(len(r['benchmark_tasks']),4)
  def test_light_definitive_source(self):

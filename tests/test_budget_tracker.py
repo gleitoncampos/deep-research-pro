@@ -1,4 +1,5 @@
 import unittest
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.budget_tracker import BudgetTracker,UsageLedger
 class BudgetTests(unittest.TestCase):
  def test_reserve_release(self):

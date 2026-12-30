@@ -21,6 +21,7 @@ CODEX_VERSION = "codex-cli 0.178.0"
 DRP_SOURCE = "https://github.com/gleitoncampos/deep-research-pro"
 BERKOPEC_SOURCE = "https://github.com/nateberkopec/agent-stuff"
 DRP_PATHS = ("SKILL.md", "config.json", "profiles", "references", "providers", "templates", "scripts")
+DRP_PACKAGE = "skills/deep-research-pro"
 BERKOPEC_PATH = "skills/deep-research"
 INPUT_SUFFIXES = {".md", ".txt", ".csv", ".json"}
 EXEC_FLAGS = (
@@ -124,7 +125,13 @@ def export_skill(repo: Path, pin: dict, variant: str, destination: Path) -> None
     revision = pin["revision"]
     if git(repo, "rev-parse", "--verify", f"{revision}^{{commit}}").decode().strip() != revision:
         raise ValueError("the pinned Git revision must name the exact commit object")
-    selected = (BERKOPEC_PATH,) if variant == "berkopec" else DRP_PATHS
+    if variant == "berkopec":
+        prefix, selected = BERKOPEC_PATH, (BERKOPEC_PATH,)
+    else:
+        # Older DRP revisions keep the skill at the repository root; later ones under DRP_PACKAGE.
+        packaged = git(repo, "ls-tree", "--full-tree", "--name-only", revision, "--", f"{DRP_PACKAGE}/SKILL.md")
+        prefix = DRP_PACKAGE if packaged.strip() else ""
+        selected = tuple(f"{prefix}/{path}" for path in DRP_PATHS) if prefix else DRP_PATHS
     listing = git(repo, "ls-tree", "-rz", "--full-tree", revision, "--", *selected)
     destination.mkdir()
     for entry in listing.rstrip(b"\0").split(b"\0"):
@@ -133,10 +140,10 @@ def export_skill(repo: Path, pin: dict, variant: str, destination: Path) -> None
         metadata, name = entry.split(b"\t", 1)
         mode, kind, object_id = metadata.decode("ascii").split()
         path = name.decode("utf-8")
-        if variant == "berkopec":
-            if not path.startswith(BERKOPEC_PATH + "/"):
-                raise ValueError("unexpected Berkopec skill tree entry")
-            path = path.removeprefix(BERKOPEC_PATH + "/")
+        if prefix:
+            if not path.startswith(prefix + "/"):
+                raise ValueError("unexpected skill tree entry")
+            path = path.removeprefix(prefix + "/")
         relative = PurePosixPath(path)
         if (
             mode not in ("100644", "100755") or kind != "blob" or relative.is_absolute()

@@ -1,4 +1,5 @@
 import unittest, copy
+import skill_path  # noqa: F401  (adds the skill package to sys.path)
 from scripts.validate_report import validate_report
 
 def evidence(**kw):
